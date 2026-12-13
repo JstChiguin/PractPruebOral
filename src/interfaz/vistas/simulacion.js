@@ -177,6 +177,7 @@ export async function vistaSimulacion(vista, parametro, contexto) {
         crear('p', { clase: 'suave', texto: `Tu respuesta del ${new Date(registro.fecha).toLocaleString('es')}` }),
         crear('audio', { controls: true, src: direccion }),
         boton('Eliminar grabación', async () => {
+          if (!await confirmar({ titulo: 'Eliminar grabación', mensaje: 'No se puede deshacer.', aceptar: 'Eliminar', peligro: true })) return;
           await repositorio.eliminarGrabacion(registro.id);
           fila.remove();
         }, { clase: 'boton-peligro' }));

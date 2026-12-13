@@ -33,6 +33,7 @@ export function dividirEnFragmentos(texto, idioma) {
 }
 
 const avisosVoz = {
+  'sin-lista': 'El navegador todavía no informa sus voces. Vuelve a intentarlo; si persiste, puedes permitir voces en línea en Configuración.',
   'sin-voz': 'Este dispositivo no tiene una voz instalada para este idioma. Puedes agregarla en los ajustes del sistema.',
   bloqueada: 'Para este idioma solo hay voces en línea. Actívalas en Configuración si aceptas que el texto se envíe a un servicio externo.'
 };

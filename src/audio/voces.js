@@ -9,7 +9,7 @@ export function vocesDelIdioma(voces, idioma) {
 }
 
 export function elegirVoz(voces, idioma, { preferida = '', permitirEnLinea = false } = {}) {
-  if (!voces.length) return { voz: null, estado: 'desconocida' };
+  if (!voces.length) return { voz: null, estado: permitirEnLinea ? 'desconocida' : 'sin-lista' };
   const candidatas = vocesDelIdioma(voces, idioma);
   if (!candidatas.length) return { voz: null, estado: 'sin-voz' };
   const permitidas = candidatas.filter(voz => voz.localService || permitirEnLinea);

@@ -14,6 +14,13 @@ function eliminarPorIndice(tabla, indice, valor, conservar = () => false) {
   };
 }
 
+function siExiste(abrir, evaluacionId, preguntaId, continuar) {
+  abrir('evaluaciones').get(evaluacionId).onsuccess = evento => {
+    const evaluacion = evento.target.result;
+    if (evaluacion && (!preguntaId || evaluacion.preguntas.some(pregunta => pregunta.id === preguntaId))) continuar();
+  };
+}
+
 export async function crearRepositorio(nombreBase, opciones) {
   const almacen = await abrirAlmacen(nombreBase, opciones);
 
@@ -68,11 +75,13 @@ export async function crearRepositorio(nombreBase, opciones) {
     listarProgreso: evaluacionId => (evaluacionId ? almacen.listar('progreso', 'evaluacionId', evaluacionId) : almacen.listar('progreso')),
 
     registrarPractica(evaluacionId, preguntaId, calificacion) {
-      return almacen.transaccion(['progreso'], 'readwrite', abrir => {
-        const tabla = abrir('progreso');
-        tabla.get(claveProgreso(evaluacionId, preguntaId)).onsuccess = evento => {
-          tabla.put(aplicarPractica(evento.target.result ?? progresoInicial(evaluacionId, preguntaId), calificacion));
-        };
+      return almacen.transaccion(['evaluaciones', 'progreso'], 'readwrite', abrir => {
+        siExiste(abrir, evaluacionId, preguntaId, () => {
+          const tabla = abrir('progreso');
+          tabla.get(claveProgreso(evaluacionId, preguntaId)).onsuccess = evento => {
+            tabla.put(aplicarPractica(evento.target.result ?? progresoInicial(evaluacionId, preguntaId), calificacion));
+          };
+        });
       });
     },
 
@@ -82,8 +91,10 @@ export async function crearRepositorio(nombreBase, opciones) {
       });
     },
 
-    async guardarSesion(sesion) {
-      await almacen.guardar('sesiones', { id: crearId(), ...sesion });
+    guardarSesion(sesion) {
+      return almacen.transaccion(['evaluaciones', 'sesiones'], 'readwrite', abrir => {
+        siExiste(abrir, sesion.evaluacionId, '', () => abrir('sesiones').put({ id: crearId(), ...sesion }));
+      });
     },
 
     async listarSesiones() {
@@ -94,15 +105,17 @@ export async function crearRepositorio(nombreBase, opciones) {
     guardarGrabacion({ evaluacionId, preguntaId, audio }) {
       const preguntaClave = claveProgreso(evaluacionId, preguntaId);
       const registro = { id: crearId(), evaluacionId, preguntaId, preguntaClave, audio, fecha: Date.now() };
-      return almacen.transaccion(['grabaciones'], 'readwrite', (abrir, entregar) => {
-        const tabla = abrir('grabaciones');
-        tabla.put(registro).onsuccess = () => {
-          tabla.index('preguntaClave').getAll(preguntaClave).onsuccess = evento => {
-            const antiguas = evento.target.result.sort((a, b) => b.fecha - a.fecha).slice(grabacionesPorPregunta);
-            for (const antigua of antiguas) tabla.delete(antigua.id);
+      return almacen.transaccion(['evaluaciones', 'grabaciones'], 'readwrite', (abrir, entregar) => {
+        siExiste(abrir, evaluacionId, preguntaId, () => {
+          const tabla = abrir('grabaciones');
+          tabla.put(registro).onsuccess = () => {
+            tabla.index('preguntaClave').getAll(preguntaClave).onsuccess = evento => {
+              const antiguas = evento.target.result.sort((a, b) => b.fecha - a.fecha).slice(grabacionesPorPregunta);
+              for (const antigua of antiguas) tabla.delete(antigua.id);
+            };
           };
-        };
-        entregar(registro);
+          entregar(registro);
+        });
       });
     },
 
@@ -112,6 +125,10 @@ export async function crearRepositorio(nombreBase, opciones) {
     },
 
     eliminarGrabacion: id => almacen.eliminar('grabaciones', id),
+
+    contarGrabaciones: () => almacen.contar('grabaciones'),
+
+    eliminarGrabaciones: () => almacen.transaccion(['grabaciones'], 'readwrite', abrir => { abrir('grabaciones').clear(); }),
 
     async leerAjustes() {
       return (await almacen.obtener('ajustes', 'preferencias'))?.valor ?? {};

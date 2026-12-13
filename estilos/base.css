@@ -47,7 +47,7 @@ h1:focus { outline: none; }
 .boton-menu { display: none; }
 main { width: 100%; max-width: 880px; margin: 0 auto; padding: 24px 20px 40px; flex: 1; }
 .pie { border-top: 1px solid var(--superficie-alta); padding: 14px 20px 8px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; font-size: 0.8rem; color: var(--texto-suave); }
-.pie-contacto { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; }
+.pie-contacto { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; }
 .watermark { position: fixed; bottom: 10px; right: 14px; display: flex; flex-direction: column; align-items: center; color: var(--texto-suave); background: color-mix(in srgb, var(--fondo) 85%, transparent); border-radius: 8px; padding: 4px 8px; z-index: 20; pointer-events: none; }
 .firma-texto { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.4px; white-space: nowrap; }
 .firma-version { font-size: 0.62rem; margin-top: 2px; }
@@ -57,5 +57,6 @@ main { width: 100%; max-width: 880px; margin: 0 auto; padding: 24px 20px 40px; f
   .navegacion.abierta { display: flex; }
   main { padding: 18px 12px 32px; }
   .cabecera, .pie { padding-left: 12px; padding-right: 12px; }
+  .separador { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }

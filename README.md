@@ -98,6 +98,7 @@ Los archivos CSV y de texto se crean en español; el idioma se cambia en el edit
 - Los archivos importados se validan y nunca reemplazan evaluaciones existentes.
 - El micrófono se activa solo al pulsar grabar y tras confirmarlo. Las grabaciones no salen del navegador.
 - Las voces en línea vienen desactivadas, porque envían el texto a un servicio externo.
+- Las grabaciones se pueden borrar todas desde Configuración.
 - «Eliminar todos los datos» borra únicamente la base `PractPruebOral-datos`.
 
 Limitaciones que conviene conocer:
@@ -117,6 +118,10 @@ npm run test:navegador
 
 `npm test` cubre la lógica, la seguridad estática y la protección de la firma. `npm run test:navegador` requiere Google Chrome y Microsoft Edge instalados y recorre los flujos, la seguridad, la accesibilidad y el diseño adaptable en ambos. `npm run build` ejecuta `npm test` antes de construir. `npm run capturas` regenera las imágenes de este documento.
 
+## Integración continua
+
+`.github/workflows/pruebas.yml` ejecuta la compilación, las pruebas en Chrome y Edge y la auditoría de dependencias en cada envío y solicitud de cambios. Usa ejecutores estándar, gratuitos en repositorios públicos, con permisos de solo lectura y acciones fijadas por identificador.
+
 ## Despliegue en Cloudflare Pages
 
 Preparado, todavía sin publicar.
@@ -126,10 +131,10 @@ Preparado, todavía sin publicar.
 | Rama de producción | `main` |
 | Comando de construcción | `npm run build` |
 | Carpeta de salida | `dist` |
-| Variable | `NODE_VERSION=22` |
+| Variable | `NODE_VERSION=24` |
 | Web Analytics | Desactivado |
 
-Las cabeceras de seguridad están en `_headers`.
+Las cabeceras de seguridad están en `_headers`. `Cache-Control: no-transform` impide que Cloudflare reescriba el correo del pie e inyecte su script.
 
 ## Autoría
 

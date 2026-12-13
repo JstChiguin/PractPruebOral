@@ -25,6 +25,8 @@ function inspeccionarFirma(esperada) {
   const abajo = window.innerHeight - caja.bottom;
   if (getComputedStyle(firma).position !== 'fixed' || derecha < 0 || derecha > 24 || abajo < 0 || abajo > 24) problemas.push('posicion');
   if (numero.getBoundingClientRect().top < texto.getBoundingClientRect().bottom - 2) problemas.push('orden');
+  const centro = elemento => { const marco = elemento.getBoundingClientRect(); return marco.left + marco.width / 2; };
+  if (Math.abs(centro(texto) - centro(numero)) > 1) problemas.push('centrado');
   firma.style.pointerEvents = 'auto';
   const encima = document.elementFromPoint(caja.left + caja.width / 2, caja.top + caja.height / 2);
   firma.style.pointerEvents = '';
@@ -35,7 +37,7 @@ function inspeccionarFirma(esperada) {
 function controlesTapadosPorLaFirma() {
   window.scrollTo(0, document.documentElement.scrollHeight);
   const firma = document.getElementById('firma-autor').getBoundingClientRect();
-  return [...document.querySelectorAll('a[href], button, input, select, textarea, summary')]
+  return [...document.querySelectorAll('a[href], button, input, select, textarea, summary, .pie, .pie *')]
     .filter(control => control.checkVisibility())
     .filter(control => {
       const caja = control.getBoundingClientRect();
@@ -124,6 +126,16 @@ enNavegadores('firma, accesibilidad y diseño adaptable', entorno => {
     await alterar(() => { document.getElementById('firma-autor').style.right = '50%'; }, 'posicion');
     await alterar(() => { document.getElementById('firma-autor').style.zIndex = '-1'; }, 'tapada');
     await alterar(() => { document.getElementById('version').textContent = 'v0.0.1'; }, 'version');
+  });
+
+  test('el pie profesional mantiene el formato acordado', async () => {
+    const pagina = await entorno.abrir();
+    const lineas = (await pagina.locator('footer.pie').innerText()).split('\n').map(linea => linea.trim()).filter(Boolean).join(' ').replace(/\s+/g, ' ');
+    assert.equal(lineas, `© ${new Date().getFullYear()} · PractPruebOral ¿Necesitas una aplicación? · contacto@chiguin.com · ⧉ · Ver portafolio ↗`);
+    const enlace = pagina.locator('footer.pie').getByRole('link', { name: 'Ver portafolio' });
+    assert.equal(await enlace.getAttribute('href'), 'https://chiguin.com');
+    assert.equal(await enlace.getAttribute('target'), '_blank');
+    assert.equal(await enlace.getAttribute('rel'), 'noopener noreferrer');
   });
 
   test('se puede usar con teclado y con el menú móvil; el pie enlaza y copia el correo', async () => {

@@ -4,7 +4,9 @@ import { crearReproductor, dividirEnFragmentos } from '../../src/audio/reproduct
 import { elegirVoz } from '../../src/audio/voces.js';
 import { ajustesIniciales } from '../../src/datos/ajustes.js';
 
-function preparar(ajustes = {}, voces = []) {
+const vozLocal = { name: 'L', lang: 'en-US', localService: true };
+
+function preparar(ajustes = {}, voces = [vozLocal]) {
   const hablados = [];
   const avisos = [];
   const tareas = new Map();
@@ -96,6 +98,10 @@ test('prioriza voces locales y no usa voces en línea sin permiso', () => {
   const app = preparar({}, [remota]);
   app.reproductor.reproducir({ id: 't', elementos: [elemento('secreto')] });
   assert.equal(app.hablados.length, 0);
+  assert.equal(elegirVoz([], 'en-US').estado, 'sin-lista');
+  const sinLista = preparar({}, []);
+  sinLista.reproductor.reproducir({ id: 't', elementos: [elemento('secreto')] });
+  assert.equal(sinLista.hablados.length, 0);
 });
 
 test('divide discursos largos en frases breves sin cortar abreviaturas', () => {

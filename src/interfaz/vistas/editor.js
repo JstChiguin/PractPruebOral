@@ -73,7 +73,12 @@ export async function vistaEditor(vista, id, { repositorio, voces }) {
       crear('div', { clase: 'fila' },
         boton('↑ Subir', () => { if (mover(pregunta.respuestas, indice, -1)) cambiarEstructura(); }),
         boton('↓ Bajar', () => { if (mover(pregunta.respuestas, indice, 1)) cambiarEstructura(); }),
-        boton('Quitar respuesta', () => { pregunta.respuestas.splice(indice, 1); cambiarEstructura(); }, { clase: 'boton-peligro' })));
+        boton('Quitar respuesta', async () => {
+          const conContenido = respuesta.texto || respuesta.pronunciacion || respuesta.traduccion;
+          if (conContenido && !await confirmar({ titulo: 'Quitar respuesta', mensaje: 'Se perderá el texto de esta respuesta.', aceptar: 'Quitar', peligro: true })) return;
+          pregunta.respuestas = pregunta.respuestas.filter(actual => actual.id !== respuesta.id);
+          cambiarEstructura();
+        }, { clase: 'boton-peligro' })));
   }
 
   function bloquePregunta(pregunta, indice) {

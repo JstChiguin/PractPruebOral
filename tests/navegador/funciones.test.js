@@ -176,7 +176,13 @@ enNavegadores('funciones', entorno => {
     assert.equal(await sonido.count(), 1);
     await pagina.waitForFunction(() => document.querySelector('audio').readyState >= 1);
     await pagina.getByRole('button', { name: 'Eliminar grabación' }).click();
-    await sonido.waitFor({ state: 'detached' });
+    await pagina.getByRole('dialog').getByRole('button', { name: 'Cancelar' }).click();
+    assert.equal(await sonido.count(), 1);
+    await ir(pagina, 'configuracion');
+    await pagina.getByText('Grabaciones de voz guardadas: 1.').waitFor();
+    await pagina.getByRole('button', { name: 'Eliminar todas las grabaciones' }).click();
+    await pagina.getByRole('dialog').getByRole('button', { name: 'Eliminar' }).click();
+    await pagina.getByText('Grabaciones de voz guardadas: 0.').waitFor();
     sinProblemas(pagina);
   });
 

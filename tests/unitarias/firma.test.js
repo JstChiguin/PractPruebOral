@@ -27,6 +27,7 @@ const alteraciones = [
   ['ocultamiento en móviles', 'oculta', { estilos: `${actual.estilos}\n@media (max-width: 500px) { .watermark { visibility: hidden; } }` }],
   ['cambio de posición', 'desplazada', { estilos: `${actual.estilos}\n#firma-autor { left: 0; }` }],
   ['sin posición fija', 'posicion', { estilos: actual.estilos.replace('.watermark { position: fixed;', '.watermark {') }],
+  ['versión sin centrar', 'centrado', { estilos: actual.estilos.replace('flex-direction: column; align-items: center; color', 'flex-direction: column; align-items: flex-end; color') }],
   ['versión distinta', 'version-distinta', { versionConfigurada: '0.0.1' }]
 ];
 

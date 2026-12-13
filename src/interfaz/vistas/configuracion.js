@@ -49,6 +49,19 @@ export async function vistaConfiguracion(vista, parametro, contexto) {
     estadoAlmacen.textContent = `Almacenamiento persistente: ${persistente ? 'activado' : 'no garantizado'}.${uso ? ` Espacio usado por este sitio: ${(uso.usage / 1048576).toFixed(1)} MB.` : ''}`;
   }
 
+  const estadoGrabaciones = crear('p', { clase: 'suave', 'data-grabaciones-guardadas': '' });
+  const borrarGrabaciones = boton('Eliminar todas las grabaciones', async () => {
+    if (!await confirmar({ titulo: 'Eliminar grabaciones', mensaje: 'Se borrarán todas tus grabaciones de voz. Las evaluaciones y el progreso se conservan.', aceptar: 'Eliminar', peligro: true })) return;
+    await repositorio.eliminarGrabaciones();
+    await pintarGrabaciones();
+    avisar('Grabaciones eliminadas.');
+  }, { clase: 'boton-peligro' });
+  async function pintarGrabaciones() {
+    const cantidad = await repositorio.contarGrabaciones();
+    estadoGrabaciones.textContent = `Grabaciones de voz guardadas: ${cantidad}.`;
+    borrarGrabaciones.disabled = !cantidad;
+  }
+
   async function eliminarTodo() {
     const aceptado = await confirmar({
       titulo: 'Eliminar todos los datos de esta aplicación',
@@ -83,6 +96,7 @@ export async function vistaConfiguracion(vista, parametro, contexto) {
     crear('h2', { texto: 'Tus datos' }),
     crear('p', { clase: 'nota', texto: 'Los datos viven solo en este navegador. Borrar los datos de navegación puede eliminar tus evaluaciones y progreso.' }),
     estadoAlmacen,
+    estadoGrabaciones,
     crear('div', { clase: 'fila' },
       boton('Solicitar almacenamiento persistente', async () => {
         const concedido = await navigator.storage?.persist?.();
@@ -90,10 +104,12 @@ export async function vistaConfiguracion(vista, parametro, contexto) {
         await pintarAlmacen();
       }),
       boton('Exportar respaldo', () => exportarRespaldo(repositorio)),
+      borrarGrabaciones,
       boton('Eliminar todos los datos', eliminarTodo, { clase: 'boton-peligro' })));
 
   pintarVoces();
   await pintarAlmacen();
+  await pintarGrabaciones();
   const dejarDeOir = voces.alCambiar(pintarVoces);
   return () => {
     dejarDeOir();

@@ -18,9 +18,11 @@ export async function vistaEvaluaciones(vista, parametro, contexto) {
   }
 
   async function cargarEjemplos() {
-    for (const ejemplo of ejemplos) await repositorio.guardarEvaluacion(normalizarEvaluacion(ejemplo, false));
+    const nombres = new Set((await repositorio.listarEvaluaciones()).map(evaluacion => evaluacion.nombre));
+    const faltantes = ejemplos.filter(ejemplo => !nombres.has(ejemplo.nombre));
+    for (const ejemplo of faltantes) await repositorio.guardarEvaluacion(normalizarEvaluacion(ejemplo, false));
     await actualizar();
-    avisar('Se agregaron los ejemplos ficticios.');
+    avisar(faltantes.length ? 'Se agregaron los ejemplos ficticios.' : 'Los ejemplos ya están en tu lista.');
   }
 
   async function eliminar(evaluacion) {

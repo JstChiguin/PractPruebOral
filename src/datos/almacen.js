@@ -53,6 +53,9 @@ export async function abrirAlmacen(nombre, { alCerrarPorOtraPestana } = {}) {
       const origen = indice ? abrir(tabla).index(indice) : abrir(tabla);
       origen.getAll(valor).onsuccess = evento => entregar(evento.target.result);
     }),
+    contar: tabla => transaccion([tabla], 'readonly', (abrir, entregar) => {
+      abrir(tabla).count().onsuccess = evento => entregar(evento.target.result);
+    }),
     guardar: (tabla, registro) => transaccion([tabla], 'readwrite', abrir => { abrir(tabla).put(registro); }),
     eliminar: (tabla, clave) => transaccion([tabla], 'readwrite', abrir => { abrir(tabla).delete(clave); }),
     cerrar: () => base.close()
