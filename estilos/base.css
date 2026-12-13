@@ -53,6 +53,8 @@ main { width: 100%; max-width: 880px; margin: 0 auto; padding: 24px 20px 40px; f
 .firma-version { font-size: 0.62rem; margin-top: 2px; }
 @media (max-width: 760px) {
   .boton-menu { display: inline-flex; }
+  .cabecera { gap: 6px; }
+  .cabecera button { padding: 8px 11px; }
   .navegacion { display: none; flex-direction: column; }
   .navegacion.abierta { display: flex; }
   main { padding: 18px 12px 32px; }

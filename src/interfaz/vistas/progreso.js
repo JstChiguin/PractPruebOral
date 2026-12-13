@@ -1,5 +1,6 @@
 import { crear, boton } from '../dom.js';
 import { campo, selector, estadoVacio, enlaceBoton, confirmar, avisar } from '../componentes.js';
+import { ayudaContextual } from '../ayuda-contextual.js';
 import { graficoBarras, tabla } from '../graficos.js';
 import { resumir, detallarPreguntas, minutosPorDia, formatearDuracion } from '../../dominio/estadisticas.js';
 
@@ -45,6 +46,7 @@ export async function vistaProgreso(vista, parametro, { repositorio }) {
         cifra(`${resumen.practicadas} / ${resumen.preguntas}`, 'Preguntas practicadas'),
         cifra(`${resumen.dominio} %`, 'Dominio'),
         cifra(formatearDuracion(resumen.segundos), 'Tiempo de estudio')),
+      ayudaContextual('dominio y refuerzo', 'El dominio va de 0 a 100 y cambia con tus autoevaluaciones. «Requieren refuerzo» son las de poco dominio o falladas la última vez.'),
       graficoBarras('Dominio por evaluación', porEvaluacion, 100),
       graficoBarras('Autoevaluaciones acumuladas', [
         { rotulo: '✓ Correctas', valor: resumen.correcta, texto: String(resumen.correcta), clase: 'barra-bien' },

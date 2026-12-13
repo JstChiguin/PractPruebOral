@@ -1,6 +1,7 @@
 import { crear, boton } from '../dom.js';
 import { campo, selector, casilla, estadoVacio, enlaceBoton, confirmar, avisar } from '../componentes.js';
 import { limites, normalizarPregunta, normalizarRespuesta, temasDe } from '../../dominio/modelo.js';
+import { ayudaContextual } from '../ayuda-contextual.js';
 import { opcionesIdioma } from '../idiomas.js';
 import { ConflictoEdicion } from '../../datos/repositorio.js';
 
@@ -166,11 +167,11 @@ export async function vistaEditor(vista, id, { repositorio, voces }) {
       campo('Fecha (opcional)', crear('input', { type: 'date', valor: evaluacion.fecha, al: { input: evento => { evaluacion.fecha = evento.target.value; programarGuardado(); } } })),
       campo('Idioma de reproducción', selector(opcionesIdioma(voces.listar(), evaluacion.idioma), evaluacion.idioma, valor => { evaluacion.idioma = valor; programarGuardado(); }))),
     texto(evaluacion, 'descripcion', 'Descripción (opcional)', limites.descripcion, true),
-    crear('h2', { texto: 'Preguntas' }),
+    crear('div', { clase: 'fila' }, crear('h2', { texto: 'Preguntas' }), ayudaContextual('preguntas activas y respuestas', 'Abre una pregunta para completarla. Si la desactivas no saldrá en la práctica. Varias respuestas se muestran como partes, útiles para exposiciones.')),
     temas,
     zonaPreguntas,
     crear('div', { clase: 'fila' },
-      boton('+ Agregar pregunta', agregarPregunta, { clase: 'boton-primario' }),
+      boton('+ Agregar pregunta', agregarPregunta, { clase: 'boton-primario', 'data-guia': 'agregar-pregunta' }),
       enlaceBoton('Estudiar', `#/estudio/${evaluacion.id}`),
       enlaceBoton('Volver', '#/evaluaciones')));
   pintarPreguntas();

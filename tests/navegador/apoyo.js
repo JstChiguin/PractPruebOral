@@ -54,7 +54,8 @@ export function enNavegadores(titulo, definir) {
       });
 
       entorno.abrir = async (ruta = '', opciones = {}) => {
-        const contexto = await navegador.newContext({ viewport: { width: 1280, height: 800 }, locale: 'es-CL', acceptDownloads: true, ...opciones });
+        const { primeraVisita, ...ajustesContexto } = opciones;
+        const contexto = await navegador.newContext({ viewport: { width: 1280, height: 800 }, locale: 'es-CL', acceptDownloads: true, ...ajustesContexto });
         contextos.push(contexto);
         contexto.setDefaultTimeout(10000);
         await contexto.addInitScript(simularVoz);
@@ -66,6 +67,7 @@ export function enNavegadores(titulo, definir) {
         pagina.on('request', peticion => pagina.peticiones.push(peticion.url()));
         await pagina.goto(`${entorno.origen}/${ruta}`);
         await esperarVista(pagina);
+        if (!opciones.primeraVisita) await omitirGuia(pagina);
         return pagina;
       };
 
@@ -75,6 +77,13 @@ export function enNavegadores(titulo, definir) {
 }
 
 export const esperarVista = (pagina, nombre) => pagina.locator(nombre ? `#contenido[data-lista="${nombre}"]` : '#contenido[data-lista]').waitFor();
+
+export async function omitirGuia(pagina) {
+  await pagina.getByRole('button', { name: 'Omitir' }).click();
+  await pagina.locator('.guia-tarjeta').waitFor({ state: 'detached' });
+  await pagina.reload();
+  await esperarVista(pagina);
+}
 
 export async function ir(pagina, nombre) {
   await pagina.evaluate(destino => { window.location.hash = `#/${destino}`; }, nombre);

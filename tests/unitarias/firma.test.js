@@ -43,6 +43,12 @@ test('la versión coincide en configuración, paquete, bloqueo de dependencias y
   assert.ok(leer('README.md').includes(`Versión vigente: **v${actual.versionPaquete}**`));
 });
 
+test('la guía y la ayuda quedan siempre por debajo de la firma', () => {
+  const niveles = [...leer('estilos/guia.css').matchAll(/z-index:\s*(\d+)/g)].map(([, nivel]) => Number(nivel));
+  const firma = Number(leer('estilos/base.css').match(/\.watermark \{[^}]*z-index: (\d+)/)[1]);
+  assert.ok(niveles.length > 0 && niveles.every(nivel => nivel < firma));
+});
+
 test('el pie profesional enlaza el contacto y el portafolio y es independiente de la firma', () => {
   const pie = actual.html.match(/<footer class="pie">[\s\S]*?<\/footer>/)[0];
   assert.match(pie, /href="mailto:contacto@chiguin\.com"/);

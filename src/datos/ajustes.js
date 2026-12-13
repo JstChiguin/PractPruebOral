@@ -10,7 +10,8 @@ export const ajustesIniciales = Object.freeze({
   verPronunciacion: true,
   verTraduccion: true,
   tiempoRespuesta: 30,
-  evaluacionActiva: ''
+  evaluacionActiva: '',
+  guiaVista: false
 });
 
 export function normalizarAjustes(datos = {}) {
@@ -22,6 +23,7 @@ export function normalizarAjustes(datos = {}) {
     pausa: pausas.includes(datos.pausa) ? datos.pausa : ajustesIniciales.pausa,
     vocesEnLinea: logico('vocesEnLinea'),
     voces: Object.fromEntries(Object.entries(voces).filter(([, nombre]) => typeof nombre === 'string')),
+    guiaVista: logico('guiaVista'),
     verPronunciacion: logico('verPronunciacion'),
     verTraduccion: logico('verTraduccion'),
     tiempoRespuesta: Number.isInteger(datos.tiempoRespuesta) && datos.tiempoRespuesta >= 5 && datos.tiempoRespuesta <= 600 ? datos.tiempoRespuesta : ajustesIniciales.tiempoRespuesta,

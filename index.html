@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="estilos/base.css">
   <link rel="stylesheet" href="estilos/componentes.css">
   <link rel="stylesheet" href="estilos/vistas.css">
+  <link rel="stylesheet" href="estilos/guia.css">
   <script type="module" src="src/principal.js"></script>
 </head>
 <body>
@@ -19,7 +20,14 @@
   <header class="cabecera">
     <a class="marca" href="#/inicio">PractPruebOral</a>
     <button type="button" id="alternar-menu" class="boton-menu" aria-expanded="false" aria-controls="navegacion">☰ Menú</button>
-    <button type="button" id="alternar-tema">Cambiar tema</button>
+    <button type="button" id="alternar-tema" aria-label="Cambiar tema">Tema</button>
+    <div class="menu-ayuda" id="menu-ayuda">
+      <button type="button" id="alternar-ayuda" aria-expanded="false" aria-controls="opciones-ayuda">Ayuda</button>
+      <div class="opciones-ayuda" id="opciones-ayuda" hidden>
+        <a class="boton" href="#/ayuda">Centro de ayuda</a>
+        <button type="button" id="repetir-guia">Volver a ver la guía</button>
+      </div>
+    </div>
     <nav id="navegacion" class="navegacion" aria-label="Secciones">
       <a href="#/inicio" data-ruta="inicio">Inicio</a>
       <a href="#/evaluaciones" data-ruta="evaluaciones">Mis evaluaciones</a>

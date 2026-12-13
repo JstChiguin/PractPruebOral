@@ -2,6 +2,7 @@ import { crear, boton } from '../dom.js';
 import { campo, selector, casilla, confirmar, avisar } from '../componentes.js';
 import { velocidades, pausas } from '../../datos/ajustes.js';
 import { vocesDelIdioma } from '../../audio/voces.js';
+import { ayudaContextual } from '../ayuda-contextual.js';
 import { nombreIdioma } from '../idiomas.js';
 import { exportarRespaldo } from '../intercambio.js';
 
@@ -96,6 +97,7 @@ export async function vistaConfiguracion(vista, parametro, contexto) {
     crear('h2', { texto: 'Tus datos' }),
     crear('p', { clase: 'nota', texto: 'Los datos viven solo en este navegador. Borrar los datos de navegación puede eliminar tus evaluaciones y progreso.' }),
     estadoAlmacen,
+    ayudaContextual('almacenamiento persistente', 'Es una petición para que el navegador no borre los datos cuando le falte espacio. No sustituye a un respaldo.'),
     estadoGrabaciones,
     crear('div', { clase: 'fila' },
       boton('Solicitar almacenamiento persistente', async () => {

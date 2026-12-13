@@ -1,6 +1,7 @@
 import { crear, boton } from '../dom.js';
 import { campo, selector, enlaceBoton } from '../componentes.js';
 import { prepararPractica } from '../selector-evaluacion.js';
+import { ayudaContextual } from '../ayuda-contextual.js';
 import { textoEnIdioma } from '../bloques.js';
 import { iniciarSesion } from '../sesion.js';
 import { preguntasPracticables, temasDe } from '../../dominio/modelo.js';
@@ -25,7 +26,9 @@ export async function vistaMemorizacion(vista, parametro, contexto) {
         campo('Dificultad', selector(niveles, opciones.nivel, valor => { opciones.nivel = valor; })),
         campo('Tema o unidad', selector([['', 'Todos'], ...temasDe(evaluacion).map(nombre => [nombre, nombre])], opciones.tema, valor => { opciones.tema = valor; }))),
       crear('p', { clase: 'suave', texto: 'Aparecen primero las preguntas que te cuestan más. Las que no recuerdes volverán a salir.' }),
-      boton('Comenzar', comenzar, { clase: 'boton-primario' }));
+      crear('div', { clase: 'fila' },
+        boton('Comenzar', comenzar, { clase: 'boton-primario', 'data-guia': 'comenzar-memorizacion' }),
+        ayudaContextual('niveles de ocultamiento', 'Cada nivel esconde más palabras. En «Tarjeta» no se ve nada de la respuesta hasta que la muestres.')));
   }
 
   async function comenzar() {

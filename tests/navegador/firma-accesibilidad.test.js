@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { enNavegadores, ir, cargarEjemplos, sinProblemas } from './apoyo.js';
 
 const version = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).version;
-const rutas = ['inicio', 'evaluaciones', 'estudio', 'examen', 'memorizacion', 'simulacion', 'progreso', 'configuracion', 'acerca'];
+const rutas = ['inicio', 'evaluaciones', 'estudio', 'examen', 'memorizacion', 'simulacion', 'progreso', 'configuracion', 'ayuda', 'acerca'];
 const pantallas = [[1440, 900], [768, 1024], [390, 844], [320, 568]];
 
 function inspeccionarFirma(esperada) {

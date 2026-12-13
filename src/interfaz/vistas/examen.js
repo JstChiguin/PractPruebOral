@@ -2,6 +2,7 @@ import { crear, boton } from '../dom.js';
 import { campo, selector, enlaceBoton, confirmar } from '../componentes.js';
 import { prepararPractica } from '../selector-evaluacion.js';
 import { controlesAudio, botonEscuchar } from '../controles-audio.js';
+import { ayudaContextual } from '../ayuda-contextual.js';
 import { textoEnIdioma, respuestasModelo } from '../bloques.js';
 import { iniciarSesion } from '../sesion.js';
 import { preguntasPracticables, temasDe } from '../../dominio/modelo.js';
@@ -32,7 +33,9 @@ export async function vistaExamen(vista, parametro, contexto) {
         campo('Orden', selector([['secuencial', 'Secuencial'], ['aleatorio', 'Aleatorio']], opciones.orden, valor => { opciones.orden = valor; })),
         campo('Temporizador', selector([['0', 'Sin límite'], ...[1, 5, 10, 15, 30, 45, 60].map(valor => [String(valor), `${valor} min`])], opciones.minutos, valor => { opciones.minutos = valor; })),
         campo('Tema o unidad', selector([['', 'Todos'], ...temasDe(evaluacion).map(nombre => [nombre, nombre])], opciones.tema, valor => { opciones.tema = valor; }))),
-      boton('Comenzar examen', () => comenzar(ordenar(preguntasPracticables(evaluacion, opciones.tema), opciones.orden === 'aleatorio')), { clase: 'boton-primario' }));
+      crear('div', { clase: 'fila' },
+        boton('Comenzar examen', () => comenzar(ordenar(preguntasPracticables(evaluacion, opciones.tema), opciones.orden === 'aleatorio')), { clase: 'boton-primario', 'data-guia': 'comenzar-examen' }),
+        ayudaContextual('calificación y tiempo', 'Tú decides la calificación al ver la respuesta; una parcial vale la mitad. El temporizador cubre todo el examen y al agotarse lo termina.')));
   }
 
   function comenzar(preguntas) {

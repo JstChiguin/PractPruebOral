@@ -18,6 +18,7 @@ Preparar una interrogación suele significar releer apuntes. Esta aplicación pe
 - **Simulación oral:** pregunta por audio, tiempo de respuesta, grabación opcional y revisión posterior.
 - **Mi progreso:** dominio, autoevaluaciones, tiempo de estudio, pendientes, refuerzo, historial y gráficos.
 - **Intercambio:** exportación e importación en JSON e importación desde CSV o texto.
+- **Guía y ayuda:** bienvenida y recorrido guiado en la primera visita, centro de ayuda por funcionalidad y explicaciones junto a los controles menos evidentes.
 - **Idiomas:** inglés, español, francés, portugués, alemán, italiano, chino mandarín y los que ofrezca el dispositivo.
 
 La aplicación no califica la pronunciación ni la exactitud de las respuestas: la evaluación es de quien estudia.
@@ -33,6 +34,8 @@ La aplicación no califica la pronunciación ni la exactitud de las respuestas: 
 | Mi progreso | Memorización en el celular |
 |---|---|
 | ![Mi progreso](docs/capturas/progreso.png) | <img src="docs/capturas/movil-memorizacion.png" alt="Memorización en el celular" width="260"> |
+
+![Recorrido guiado](docs/capturas/guia.png)
 
 ## Tecnologías
 
@@ -65,6 +68,8 @@ npm start
 Abre `http://localhost:4173`. Los módulos ES necesitan un servidor: abrir `index.html` con doble clic no funciona.
 
 ## Uso
+
+La primera vez aparece un recorrido que se puede omitir. Se repite desde **Ayuda → Volver a ver la guía**.
 
 1. En **Mis evaluaciones**, crea una evaluación o agrega los ejemplos ficticios.
 2. En el editor, escribe las preguntas y sus respuestas, y elige el idioma de reproducción.

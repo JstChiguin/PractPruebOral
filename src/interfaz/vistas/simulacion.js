@@ -2,6 +2,7 @@ import { crear, boton } from '../dom.js';
 import { campo, selector, enlaceBoton, confirmar, avisar } from '../componentes.js';
 import { prepararPractica } from '../selector-evaluacion.js';
 import { controlesAudio, botonEscuchar } from '../controles-audio.js';
+import { ayudaContextual } from '../ayuda-contextual.js';
 import { textoEnIdioma, respuestasModelo } from '../bloques.js';
 import { iniciarSesion } from '../sesion.js';
 import { grabacionDisponible, iniciarGrabacion } from '../../audio/grabadora.js';
@@ -60,13 +61,14 @@ export async function vistaSimulacion(vista, parametro, contexto) {
         campo('Segundos para responder', tiempo),
         campo('Tema o unidad', selector([['', 'Todos'], ...temasDe(evaluacion).map(nombre => [nombre, nombre])], opciones.tema, valor => { opciones.tema = valor; }))),
       crear('p', { clase: 'nota', texto: 'Escucharás cada pregunta y responderás en voz alta. La respuesta esperada se muestra al final. La aplicación no califica tu pronunciación: te evalúas tú.' }),
+      ayudaContextual('tiempo y grabación', 'La cuenta empieza cuando termina de sonar la pregunta. Grabar es opcional, pide permiso y la grabación no sale de este equipo.'),
       boton('Comenzar simulación', async () => {
         const segundos = Math.min(600, Math.max(5, Math.round(Number(tiempo.value)) || 30));
         await contexto.guardarAjustes({ tiempoRespuesta: segundos });
         await sesion?.cerrar();
         sesion = iniciarSesion(contexto, evaluacion, 'simulacion');
         mostrarPregunta(ordenar(preguntasPracticables(evaluacion, opciones.tema), opciones.orden === 'aleatorio'), 0);
-      }, { clase: 'boton-primario' }));
+      }, { clase: 'boton-primario', 'data-guia': 'comenzar-simulacion' }));
   }
 
   function mostrarPregunta(preguntas, indice) {

@@ -3,6 +3,7 @@ import { avisar } from './componentes.js';
 
 export function iniciarSesion(contexto, evaluacion, modo) {
   const inicio = Date.now();
+  const duranteGuia = contexto.guiaActiva;
   const cronometro = crearCronometro();
   const resultados = new Map();
   let cerrada = false;
@@ -23,7 +24,7 @@ export function iniciarSesion(contexto, evaluacion, modo) {
       cerrada = true;
       document.removeEventListener('visibilitychange', alCambiarVisibilidad);
       const segundos = cronometro.segundos();
-      if (!resultados.size && (modo !== 'estudio' || segundos < 30)) return;
+      if (!resultados.size && (modo !== 'estudio' || duranteGuia || segundos < 30)) return;
       await contexto.repositorio.guardarSesion({
         evaluacionId: evaluacion.id,
         evaluacionNombre: evaluacion.nombre,

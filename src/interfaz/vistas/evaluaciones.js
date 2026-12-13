@@ -1,6 +1,7 @@
 import { crear, boton } from '../dom.js';
 import { campo, selector, estadoVacio, enlaceBoton, confirmar, avisar } from '../componentes.js';
 import { normalizarEvaluacion, duplicarEvaluacion, filtrarEvaluaciones } from '../../dominio/modelo.js';
+import { ayudaContextual } from '../ayuda-contextual.js';
 import { ejemplos } from '../../datos/ejemplos.js';
 import { accionesIntercambio, exportarUna } from '../intercambio.js';
 
@@ -71,9 +72,10 @@ export async function vistaEvaluaciones(vista, parametro, contexto) {
   vista.append(
     crear('h1', { texto: 'Mis evaluaciones' }),
     crear('div', { clase: 'fila' },
-      boton('Nueva evaluación', crearNueva, { clase: 'boton-primario' }),
-      boton('Agregar ejemplos ficticios', cargarEjemplos),
-      ...accionesIntercambio(contexto, actualizar)),
+      boton('Nueva evaluación', crearNueva, { clase: 'boton-primario', 'data-guia': 'nueva' }),
+      boton('Agregar ejemplos ficticios', cargarEjemplos, { 'data-guia': 'ejemplos' }),
+      ...accionesIntercambio(contexto, actualizar),
+      ayudaContextual('importar y exportar', 'Exporta para respaldar o compartir, sin progreso ni grabaciones. Al importar se agregan copias: nada se reemplaza.')),
     crear('div', { clase: 'rejilla' }, campo('Buscar', busqueda), zonaFiltro),
     lista);
   await actualizar();

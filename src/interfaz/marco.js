@@ -1,6 +1,29 @@
 import { configuracion } from '../configuracion.js';
 
-export function prepararMarco({ alternarTema }) {
+function prepararMenuAyuda(verGuia) {
+  const menu = document.getElementById('menu-ayuda');
+  const disparador = document.getElementById('alternar-ayuda');
+  const opciones = document.getElementById('opciones-ayuda');
+  const mostrar = visible => {
+    opciones.hidden = !visible;
+    disparador.setAttribute('aria-expanded', String(visible));
+  };
+  disparador.addEventListener('click', () => mostrar(opciones.hidden));
+  opciones.addEventListener('click', () => mostrar(false));
+  menu.addEventListener('keydown', evento => {
+    if (evento.key !== 'Escape' || opciones.hidden) return;
+    evento.stopPropagation();
+    mostrar(false);
+    disparador.focus();
+  });
+  document.addEventListener('click', evento => {
+    if (!menu.contains(evento.target)) mostrar(false);
+  });
+  document.getElementById('repetir-guia').addEventListener('click', verGuia);
+}
+
+export function prepararMarco({ alternarTema, verGuia }) {
+  prepararMenuAyuda(verGuia);
   document.getElementById('version').textContent = `v${configuracion.version}`;
   document.getElementById('anio').textContent = String(new Date().getFullYear());
   document.getElementById('saltar').addEventListener('click', evento => {

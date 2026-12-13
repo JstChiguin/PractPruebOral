@@ -14,6 +14,7 @@ async function preparar(opciones) {
   const contexto = await navegador.newContext({ locale: 'es-CL', ...opciones });
   const pagina = await contexto.newPage();
   await pagina.goto(`${origen}/#/evaluaciones`);
+  await pagina.getByRole('button', { name: 'Omitir' }).click();
   await pagina.getByRole('button', { name: 'Agregar ejemplos ficticios' }).click();
   await pagina.locator('article[data-evaluacion]').nth(2).waitFor();
   return pagina;
@@ -43,6 +44,14 @@ await capturar(movil, 'memorizacion', 'movil-memorizacion', async pagina => {
   await pagina.getByLabel('Evaluación', { exact: true }).selectOption({ label: 'Ejemplo · El ciclo del agua' });
   await pagina.getByRole('button', { name: 'Comenzar' }).click();
 });
+
+const nuevo = await navegador.newContext({ viewport: { width: 1280, height: 800 }, locale: 'es-CL', colorScheme: 'dark' });
+const guia = await nuevo.newPage();
+await guia.goto(`${origen}/`);
+await guia.getByRole('button', { name: 'Siguiente' }).click();
+await guia.getByRole('button', { name: 'Siguiente' }).click();
+await guia.locator('.guia-tarjeta[data-paso="crear"]').waitFor();
+await guia.screenshot({ path: path.join(destino, 'guia.png') });
 
 await navegador.close();
 servidor.closeAllConnections();

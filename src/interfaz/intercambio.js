@@ -57,7 +57,7 @@ export function accionesIntercambio({ repositorio }, alImportar) {
     }
   });
   return [
-    boton('Importar archivo', () => entrada.click()),
+    boton('Importar archivo', () => entrada.click(), { 'data-guia': 'intercambio' }),
     boton('Exportar respaldo', () => exportarRespaldo(repositorio)),
     entrada,
     crear('details', {},

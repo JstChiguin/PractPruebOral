@@ -2,6 +2,7 @@ import { crear, boton } from '../dom.js';
 import { campo, selector, casilla } from '../componentes.js';
 import { prepararPractica } from '../selector-evaluacion.js';
 import { controlesAudio, botonEscuchar } from '../controles-audio.js';
+import { ayudaContextual } from '../ayuda-contextual.js';
 import { textoEnIdioma, apoyos } from '../bloques.js';
 import { iniciarSesion } from '../sesion.js';
 import { preguntasPracticables, temasDe } from '../../dominio/modelo.js';
@@ -94,6 +95,9 @@ export async function vistaEstudio(vista, parametro, contexto) {
     reordenar();
   });
 
+  const escucharTodo = botonEscuchar('▶ Escuchar todo seguido', 'todo', () => escuchar('todo', preguntas.flatMap(elementosDe), true));
+  escucharTodo.dataset.guia = 'escuchar-todo';
+
   vista.append(
     campo('Tema o unidad', selector([['', 'Todos'], ...temasDe(evaluacion).map(nombre => [nombre, nombre])], tema, valor => { tema = valor; reordenar(); })),
     crear('div', { clase: 'fila' },
@@ -101,8 +105,9 @@ export async function vistaEstudio(vista, parametro, contexto) {
       casilla('Ver traducción', ajustes.verTraduccion, async valor => { await contexto.guardarAjustes({ verTraduccion: valor }); pintar(); })),
     crear('p', { clase: 'suave', texto: 'Con el bucle activado, «Escuchar todo seguido» repite solo las preguntas en ON. Sin bucle se escuchan todas una vez.' }),
     crear('div', { clase: 'fila controles-audio', role: 'group', 'aria-label': 'Opciones de reproducción' },
-      botonEscuchar('▶ Escuchar todo seguido', 'todo', () => escuchar('todo', preguntas.flatMap(elementosDe), true)),
+      escucharTodo,
       botonBucle,
+      ayudaContextual('bucle y ON/OFF', 'El bucle repite sin parar. Cada pregunta tiene un interruptor: en OFF queda fuera de la repetición, pero puedes escucharla igual.'),
       botonOrden,
       boton('🎲 Pregunta al azar', () => {
         const destino = lista.children[Math.floor(Math.random() * lista.children.length)];
