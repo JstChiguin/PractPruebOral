@@ -1,12 +1,21 @@
 {
-  "name": "practica-oral-ingles",
+  "name": "practprueboral",
   "version": "2.2.0",
   "private": true,
   "scripts": {
-    "test": "node --test tests/*.test.js",
-    "build": "npm test"
+    "start": "node herramientas/servidor.js",
+    "test": "node --test \"tests/unitarias/*.test.js\"",
+    "test:navegador": "node --test --test-concurrency=1 \"tests/navegador/*.test.js\"",
+    "test:todo": "npm test && npm run test:navegador",
+    "build": "npm test && node herramientas/construir.js"
   },
   "devDependencies": {
     "playwright-core": "^1.66.0"
+  },
+  "description": "Preparación de evaluaciones orales y escritas",
+  "author": "Chiguin <contacto@chiguin.com> (https://chiguin.com)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
   }
 }

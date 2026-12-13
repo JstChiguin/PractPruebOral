@@ -1,0 +1,37 @@
+button, .boton { font: inherit; font-size: 0.86rem; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 16px; border-radius: 10px; border: 1.5px solid var(--borde); background: var(--superficie); color: var(--texto); cursor: pointer; text-decoration: none; }
+button:hover:not(:disabled), .boton:hover { border-color: var(--acento); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.boton-primario { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); font-weight: 700; }
+.boton-peligro { color: var(--mal); border-color: var(--mal); }
+.boton-copiar { min-height: 30px; min-width: 30px; padding: 2px 8px; }
+.confirmacion { color: var(--bien); min-height: 1.2em; }
+input, select, textarea { font: inherit; font-size: 0.92rem; width: 100%; min-height: 40px; padding: 8px 11px; border-radius: 10px; border: 1.5px solid var(--borde); background: var(--superficie); color: var(--texto); }
+textarea { resize: vertical; min-height: 72px; }
+input[type="checkbox"] { width: 20px; min-height: 20px; height: 20px; accent-color: var(--acento); }
+.campo { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; font-size: 0.86rem; font-weight: 600; color: var(--texto-suave); }
+.campo small { font-weight: 400; }
+.casilla { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; min-height: 40px; }
+.fila { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.rejilla { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.tarjeta { background: var(--superficie); border: 1px solid var(--superficie-alta); border-radius: 14px; padding: 16px; margin-bottom: 12px; overflow-wrap: anywhere; }
+.tarjeta textarea, .tarjeta input, .tarjeta select { background: var(--fondo); }
+.etiqueta { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--acento); margin-bottom: 6px; }
+.texto-principal { font-size: 1.02rem; font-weight: 600; white-space: pre-wrap; margin-bottom: 8px; }
+.pronunciacion { font-style: italic; color: var(--acento); white-space: pre-wrap; margin-bottom: 8px; font-size: 0.9rem; }
+.suave { color: var(--texto-suave); font-size: 0.88rem; }
+.preformateado { white-space: pre-wrap; }
+.vacio { text-align: center; padding: 32px 18px; border: 1.5px dashed var(--borde); border-radius: 14px; }
+.vacio p { margin-bottom: 14px; color: var(--texto-suave); }
+.vacio .fila { justify-content: center; margin: 0; }
+.nota { border-left: 3px solid var(--acento); background: var(--superficie); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.88rem; }
+.alerta { border-left-color: var(--parcial); }
+.avisos { position: fixed; left: 12px; bottom: 12px; max-width: min(420px, calc(100vw - 150px)); z-index: 25; }
+.aviso { background: var(--superficie-alta); color: var(--texto); border: 1px solid var(--borde); border-radius: 10px; padding: 10px 14px; margin-top: 8px; font-size: 0.86rem; }
+dialog { margin: auto; width: min(460px, calc(100vw - 24px)); max-height: 75vh; overflow: auto; background: var(--superficie); color: var(--texto); border: 1px solid var(--borde); border-radius: 14px; padding: 20px; }
+dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+dialog h2 { margin-top: 0; }
+dialog p { margin-bottom: 14px; white-space: pre-wrap; }
+table { border-collapse: collapse; width: 100%; font-size: 0.84rem; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--superficie-alta); vertical-align: top; }
+.tabla-desplazable { overflow-x: auto; margin-bottom: 14px; }
+summary { cursor: pointer; min-height: 32px; font-weight: 600; }

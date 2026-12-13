@@ -1,0 +1,44 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { configuracion } from '../../src/configuracion.js';
+import { verificarFirma } from '../verificadores/firma.js';
+
+const leer = ruta => readFileSync(new URL(`../../${ruta}`, import.meta.url), 'utf8');
+const actual = {
+  html: leer('index.html'),
+  estilos: readdirSync(new URL('../../estilos', import.meta.url)).map(nombre => leer(`estilos/${nombre}`)).join('\n'),
+  codigo: leer('src/interfaz/marco.js'),
+  versionConfigurada: configuracion.version,
+  versionPaquete: JSON.parse(leer('package.json')).version
+};
+
+test('la firma actual es íntegra, visible, fija abajo a la derecha y con la versión real', () => {
+  assert.deepEqual(verificarFirma(actual), []);
+});
+
+const alteraciones = [
+  ['mayúsculas', 'texto', { html: actual.html.replace('by Chiguin', 'By Chiguin') }],
+  ['espacios', 'texto', { html: actual.html.replace('by Chiguin', 'by  Chiguin') }],
+  ['eliminación', 'texto', { html: actual.html.replace(/<div id="firma-autor".*<\/div>/, '') }],
+  ['atributo hidden', 'contenedor', { html: actual.html.replace('id="firma-autor"', 'id="firma-autor" hidden') }],
+  ['estilo en línea', 'contenedor', { html: actual.html.replace('id="firma-autor"', 'id="firma-autor" style="display:none"') }],
+  ['ocultamiento del texto interior', 'oculta', { estilos: `${actual.estilos}\n.firma-texto { display: none; }` }],
+  ['ocultamiento en móviles', 'oculta', { estilos: `${actual.estilos}\n@media (max-width: 500px) { .watermark { visibility: hidden; } }` }],
+  ['cambio de posición', 'desplazada', { estilos: `${actual.estilos}\n#firma-autor { left: 0; }` }],
+  ['sin posición fija', 'posicion', { estilos: actual.estilos.replace('.watermark { position: fixed;', '.watermark {') }],
+  ['versión distinta', 'version-distinta', { versionConfigurada: '0.0.1' }]
+];
+
+for (const [nombre, problema, cambio] of alteraciones) {
+  test(`la protección detecta: ${nombre}`, () => {
+    assert.ok(verificarFirma({ ...actual, ...cambio }).includes(problema));
+  });
+}
+
+test('el pie profesional enlaza el contacto y el portafolio y es independiente de la firma', () => {
+  const pie = actual.html.match(/<footer class="pie">[\s\S]*?<\/footer>/)[0];
+  assert.match(pie, /href="mailto:contacto@chiguin\.com"/);
+  assert.match(pie, /href="https:\/\/chiguin\.com" target="_blank" rel="noopener noreferrer"/);
+  assert.doesNotMatch(pie, /by Chiguin|firma-|watermark/);
+});

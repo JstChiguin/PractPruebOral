@@ -3,48 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0f1923">
-  <title>Práctica Inglés - Prueba Oral</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="config.js" defer></script>
-  <script src="datos.js" defer></script>
-  <script src="script.js" defer></script>
+  <meta name="description" content="Prepara evaluaciones orales y escritas con tus propias preguntas. Todo se guarda en tu navegador.">
+  <title>PractPruebOral · Preparación de evaluaciones</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilos/base.css">
+  <link rel="stylesheet" href="estilos/componentes.css">
+  <link rel="stylesheet" href="estilos/vistas.css">
+  <script type="module" src="src/principal.js"></script>
 </head>
 <body>
-  <header>
-    <h1>🎧 Práctica Prueba Oral</h1>
-    <p>Escucha, repite y practica para tu evaluación</p>
+  <a class="saltar" href="#contenido" id="saltar">Saltar al contenido</a>
+  <header class="cabecera">
+    <a class="marca" href="#/inicio">PractPruebOral</a>
+    <button type="button" id="alternar-menu" class="boton-menu" aria-expanded="false" aria-controls="navegacion">☰ Menú</button>
+    <button type="button" id="alternar-tema">Cambiar tema</button>
+    <nav id="navegacion" class="navegacion" aria-label="Secciones">
+      <a href="#/inicio" data-ruta="inicio">Inicio</a>
+      <a href="#/evaluaciones" data-ruta="evaluaciones">Mis evaluaciones</a>
+      <a href="#/estudio" data-ruta="estudio">Modo estudio</a>
+      <a href="#/examen" data-ruta="examen">Modo examen</a>
+      <a href="#/memorizacion" data-ruta="memorizacion">Memorización</a>
+      <a href="#/simulacion" data-ruta="simulacion">Simulación oral</a>
+      <a href="#/progreso" data-ruta="progreso">Mi progreso</a>
+      <a href="#/configuracion" data-ruta="configuracion">Configuración</a>
+      <a href="#/acerca" data-ruta="acerca">Acerca de</a>
+    </nav>
   </header>
-  <nav class="tabs" aria-label="Partes de la evaluación">
-    <button class="tab active" type="button" data-seccion="conversacion" aria-selected="true">Parte 1 · Preguntas y respuestas</button>
-    <button class="tab" type="button" data-seccion="predicciones" aria-selected="false">Parte 2 · Mis predicciones</button>
-  </nav>
-  <div class="controles-audio" role="group" aria-label="Opciones de reproducción">
-    <label class="control-velocidad" for="velocidad-audio">Velocidad
-      <select id="velocidad-audio" aria-label="Velocidad de reproducción">
-        <option value="0.5">0.5× · Muy lenta</option>
-        <option value="0.75">0.75× · Lenta</option>
-        <option value="0.85" selected>0.85× · Práctica</option>
-        <option value="1">1× · Normal</option>
-        <option value="1.25">1.25× · Rápida</option>
-      </select>
-    </label>
-    <button type="button" id="bucle-audio" class="bucle-btn" aria-pressed="false">🔁 Bucle desactivado</button>
-  </div>
-  <main>
-    <section class="section active" id="conversacion" aria-label="Preguntas y respuestas">
-      <div class="tip"><strong>Parte 1:</strong> Practica la pregunta que tú harás y la pregunta que te harán a ti. Cada una incluye pronunciación y traducción. La pregunta de Present Perfect se mantiene como práctica adicional.</div>
-      <div class="acciones"><button class="play-all-btn" type="button" data-reproducir-todo="conversacion">▶ Escuchar todo seguido</button><button class="random-btn" type="button" id="aleatoria">🎲 Pregunta al azar</button></div>
-      <p class="ayuda-bucle">Marca <strong>ON</strong> para incluir cada pregunta y sus respuestas disponibles en el bucle; <strong>OFF</strong> para omitirlas. Sin bucle, «Escuchar todo seguido» reproduce todas las preguntas y respuestas disponibles una vez.</p>
-      <p id="aviso-bucle" class="aviso-bucle" role="status" hidden></p>
-      <div id="contenido-conversacion"></div>
-    </section>
-    <section class="section" id="predicciones" aria-label="Predicciones">
-      <div class="tip"><strong>Parte 2:</strong> El profesor hará la pregunta sobre los próximos cinco años. Solo debes aprender tu respuesta, con buena pronunciación y fluidez.</div>
-      <button class="play-all-btn" type="button" data-reproducir-todo="predicciones">▶ Escuchar respuesta completa</button>
-      <div id="contenido-predicciones"></div>
-    </section>
+  <main id="contenido" tabindex="-1">
+    <noscript>Esta aplicación necesita JavaScript.</noscript>
   </main>
-  <footer id="firma-autor" class="watermark" aria-label="Autoría de la aplicación"><span class="firma-texto">by Chiguin</span><span id="version" class="firma-version"></span></footer>
+  <footer class="pie">
+    <p>© <span id="anio"></span> · PractPruebOral</p>
+    <div class="pie-contacto">
+      <span>¿Necesitas una aplicación?</span>
+      <span class="pie-correo"><a href="mailto:contacto@chiguin.com">contacto@chiguin.com</a> <button type="button" id="copiar-correo" class="boton-copiar" aria-label="Copiar correo electrónico">⧉</button></span>
+      <a href="https://chiguin.com" target="_blank" rel="noopener noreferrer">Ver portafolio · chiguin.com</a>
+    </div>
+    <span id="correo-copiado" class="confirmacion" role="status"></span>
+  </footer>
+  <div id="avisos" class="avisos" role="status" aria-live="polite"></div>
+  <div id="firma-autor" class="watermark" role="note" aria-label="Autoría de la aplicación"><span class="firma-texto">by Chiguin</span><span id="version" class="firma-version"></span></div>
 </body>
 </html>
