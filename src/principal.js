@@ -1,7 +1,58 @@
+import { configuracion } from './configuracion.js';
+import { crearRepositorio } from './datos/repositorio.js';
+import { normalizarAjustes } from './datos/ajustes.js';
 import { iniciarEnrutador } from './interfaz/enrutador.js';
 import { prepararMarco, aplicarTema } from './interfaz/marco.js';
+import { vistaInicio } from './interfaz/vistas/inicio.js';
+import { vistaEvaluaciones } from './interfaz/vistas/evaluaciones.js';
+import { vistaEditor } from './interfaz/vistas/editor.js';
 import { vistaAcerca } from './interfaz/vistas/acerca.js';
 
-let tema = aplicarTema('auto');
-prepararMarco({ alternarTema: () => { tema = aplicarTema(tema === 'claro' ? 'oscuro' : 'claro'); } });
-iniciarEnrutador({ rutas: { acerca: vistaAcerca }, contenedor: document.getElementById('contenido'), contexto: {}, inicial: 'acerca' });
+const rutas = {
+  inicio: vistaInicio,
+  evaluaciones: vistaEvaluaciones,
+  editar: vistaEditor,
+  acerca: vistaAcerca
+};
+
+async function iniciar() {
+  const contenedor = document.getElementById('contenido');
+  let temaVisible = aplicarTema('auto');
+  let contexto = null;
+  prepararMarco({
+    alternarTema: async () => {
+      const tema = temaVisible === 'claro' ? 'oscuro' : 'claro';
+      temaVisible = aplicarTema(tema);
+      await contexto?.guardarAjustes({ tema });
+    }
+  });
+  if (window.top !== window.self) {
+    contenedor.textContent = 'Por seguridad, abre la aplicación en su propia pestaña.';
+    return;
+  }
+  try {
+    const repositorio = await crearRepositorio(configuracion.baseDatos, { alCerrarPorOtraPestana: () => window.location.reload() });
+    const ajustes = normalizarAjustes(await repositorio.leerAjustes());
+    let enrutador = null;
+    contexto = {
+      repositorio,
+      ajustes,
+      recargar: () => enrutador.recargar(),
+      async guardarAjustes(parcial) {
+        Object.assign(ajustes, parcial);
+        await repositorio.guardarAjustes(ajustes);
+      },
+      cambiarTema(tema) {
+        temaVisible = aplicarTema(tema);
+        return contexto.guardarAjustes({ tema });
+      }
+    };
+    temaVisible = aplicarTema(ajustes.tema);
+    enrutador = iniciarEnrutador({ rutas, contenedor, contexto });
+  } catch (error) {
+    console.error('No se pudo abrir el almacenamiento', error.name);
+    contenedor.textContent = 'No se pudo abrir el almacenamiento local. Revisa que el navegador no esté bloqueando los datos del sitio y recarga la página.';
+  }
+}
+
+iniciar();
