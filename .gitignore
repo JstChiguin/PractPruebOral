@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+*.pem
+*.key
+Thumbs.db
+.DS_Store
+respaldo*.json
+*-privado.json
