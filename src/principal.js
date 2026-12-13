@@ -12,6 +12,8 @@ import { vistaEditor } from './interfaz/vistas/editor.js';
 import { vistaEstudio } from './interfaz/vistas/estudio.js';
 import { vistaExamen } from './interfaz/vistas/examen.js';
 import { vistaMemorizacion } from './interfaz/vistas/memorizacion.js';
+import { vistaSimulacion } from './interfaz/vistas/simulacion.js';
+import { vistaProgreso } from './interfaz/vistas/progreso.js';
 import { vistaConfiguracion } from './interfaz/vistas/configuracion.js';
 import { vistaAcerca } from './interfaz/vistas/acerca.js';
 
@@ -22,6 +24,8 @@ const rutas = {
   estudio: vistaEstudio,
   examen: vistaExamen,
   memorizacion: vistaMemorizacion,
+  simulacion: vistaSimulacion,
+  progreso: vistaProgreso,
   configuracion: vistaConfiguracion,
   acerca: vistaAcerca
 };
