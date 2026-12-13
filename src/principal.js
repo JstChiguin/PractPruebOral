@@ -1,17 +1,24 @@
 import { configuracion } from './configuracion.js';
 import { crearRepositorio } from './datos/repositorio.js';
 import { normalizarAjustes } from './datos/ajustes.js';
+import { crearCatalogoVoces } from './audio/voces.js';
+import { crearReproductor } from './audio/reproductor.js';
+import { avisar } from './interfaz/componentes.js';
 import { iniciarEnrutador } from './interfaz/enrutador.js';
 import { prepararMarco, aplicarTema } from './interfaz/marco.js';
 import { vistaInicio } from './interfaz/vistas/inicio.js';
 import { vistaEvaluaciones } from './interfaz/vistas/evaluaciones.js';
 import { vistaEditor } from './interfaz/vistas/editor.js';
+import { vistaEstudio } from './interfaz/vistas/estudio.js';
+import { vistaConfiguracion } from './interfaz/vistas/configuracion.js';
 import { vistaAcerca } from './interfaz/vistas/acerca.js';
 
 const rutas = {
   inicio: vistaInicio,
   evaluaciones: vistaEvaluaciones,
   editar: vistaEditor,
+  estudio: vistaEstudio,
+  configuracion: vistaConfiguracion,
   acerca: vistaAcerca
 };
 
@@ -33,10 +40,20 @@ async function iniciar() {
   try {
     const repositorio = await crearRepositorio(configuracion.baseDatos, { alCerrarPorOtraPestana: () => window.location.reload() });
     const ajustes = normalizarAjustes(await repositorio.leerAjustes());
+    const voces = crearCatalogoVoces(window.speechSynthesis);
+    const reproductor = crearReproductor({
+      sintetizador: window.speechSynthesis,
+      crearMensaje: texto => new SpeechSynthesisUtterance(texto),
+      obtenerAjustes: () => ajustes,
+      obtenerVoces: voces.listar,
+      avisar
+    });
     let enrutador = null;
     contexto = {
       repositorio,
       ajustes,
+      voces,
+      reproductor,
       recargar: () => enrutador.recargar(),
       async guardarAjustes(parcial) {
         Object.assign(ajustes, parcial);

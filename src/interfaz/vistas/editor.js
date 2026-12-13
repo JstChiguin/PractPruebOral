@@ -1,6 +1,7 @@
 import { crear, boton } from '../dom.js';
 import { campo, selector, casilla, estadoVacio, enlaceBoton, confirmar, avisar } from '../componentes.js';
-import { idiomas, limites, normalizarPregunta, normalizarRespuesta, temasDe } from '../../dominio/modelo.js';
+import { limites, normalizarPregunta, normalizarRespuesta, temasDe } from '../../dominio/modelo.js';
+import { opcionesIdioma } from '../idiomas.js';
 import { ConflictoEdicion } from '../../datos/repositorio.js';
 
 function mover(lista, indice, paso) {
@@ -10,7 +11,7 @@ function mover(lista, indice, paso) {
   return true;
 }
 
-export async function vistaEditor(vista, id, { repositorio }) {
+export async function vistaEditor(vista, id, { repositorio, voces }) {
   let evaluacion = await repositorio.obtenerEvaluacion(id);
   if (!evaluacion) {
     vista.append(crear('h1', { texto: 'Evaluación no encontrada' }), estadoVacio('Puede que haya sido eliminada.', enlaceBoton('Volver a Mis evaluaciones', '#/evaluaciones')));
@@ -158,10 +159,7 @@ export async function vistaEditor(vista, id, { repositorio }) {
     crear('div', { clase: 'rejilla' },
       texto(evaluacion, 'asignatura', 'Asignatura o carrera', limites.asignatura),
       campo('Fecha (opcional)', crear('input', { type: 'date', valor: evaluacion.fecha, al: { input: evento => { evaluacion.fecha = evento.target.value; programarGuardado(); } } })),
-      campo('Idioma de reproducción', selector(
-        idiomas.some(([codigo]) => codigo === evaluacion.idioma) ? idiomas : [...idiomas, [evaluacion.idioma, evaluacion.idioma]],
-        evaluacion.idioma,
-        valor => { evaluacion.idioma = valor; programarGuardado(); }))),
+      campo('Idioma de reproducción', selector(opcionesIdioma(voces.listar(), evaluacion.idioma), evaluacion.idioma, valor => { evaluacion.idioma = valor; programarGuardado(); }))),
     texto(evaluacion, 'descripcion', 'Descripción (opcional)', limites.descripcion, true),
     crear('h2', { texto: 'Preguntas' }),
     temas,

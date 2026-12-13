@@ -52,6 +52,19 @@ export async function crearRepositorio(nombreBase, opciones) {
       });
     },
 
+    marcarBucle(evaluacionId, preguntaId, enBucle) {
+      return almacen.transaccion(['evaluaciones'], 'readwrite', abrir => {
+        const tabla = abrir('evaluaciones');
+        tabla.get(evaluacionId).onsuccess = evento => {
+          const evaluacion = evento.target.result;
+          const pregunta = evaluacion?.preguntas.find(actual => actual.id === preguntaId);
+          if (!pregunta) return;
+          pregunta.enBucle = enBucle;
+          tabla.put(evaluacion);
+        };
+      });
+    },
+
     listarProgreso: evaluacionId => (evaluacionId ? almacen.listar('progreso', 'evaluacionId', evaluacionId) : almacen.listar('progreso')),
 
     registrarPractica(evaluacionId, preguntaId, calificacion) {
