@@ -1,13 +1,14 @@
 {
   "name": "practprueboral",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "private": true,
   "scripts": {
     "start": "node herramientas/servidor.js",
     "test": "node --test \"tests/unitarias/*.test.js\"",
     "test:navegador": "node --test --test-concurrency=1 \"tests/navegador/*.test.js\"",
     "test:todo": "npm test && npm run test:navegador",
-    "build": "npm test && node herramientas/construir.js"
+    "build": "npm test && node herramientas/construir.js",
+    "capturas": "node herramientas/capturas.js"
   },
   "devDependencies": {
     "playwright-core": "^1.66.0"

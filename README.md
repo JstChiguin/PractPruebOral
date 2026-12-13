@@ -1,47 +1,138 @@
-# Práctica de inglés — Evaluación oral
+# PractPruebOral
 
-Aplicación web gratuita, sin servidor ni cuentas, para practicar la evaluación oral B1.
+Aplicación web para preparar evaluaciones orales y escritas de cualquier asignatura, carrera o idioma, con tus propias preguntas y sin cuentas ni servidores.
 
-## Contenidos
+Versión vigente: **v3.0.0**
 
-- Parte 1: tres ejercicios: pregunta sobre planes futuros para Vicke, pregunta de Vicke sobre el pasado con tu respuesta de tres frases, y una pregunta adicional con Present Perfect.
-- Parte 2: pregunta del profesor sobre los planes profesionales y personales de los próximos cinco años, con cuatro frases de respuesta.
-- Texto en inglés, aproximación de pronunciación en español y traducción.
-- Reproducción por frase, reproducción continua, bucle, velocidades ajustables y selección aleatoria de preguntas.
-- Interruptores ON/OFF independientes en cada pregunta de la Parte 1 para seleccionar qué ejercicio y sus frases se repiten.
-- Firma «by Chiguin» y versión desde una configuración central.
+## Qué problema resuelve
 
-## Archivos
+Preparar una interrogación suele significar releer apuntes. Esta aplicación permite escribir las preguntas que pueden salir, escuchar cómo suenan, practicar en voz alta, ponerse a prueba y ver qué falta reforzar.
 
-- `index.html`: estructura de la página.
-- `styles.css`: apariencia y firma flotante.
-- `config.js`: versión y ajustes de reproducción.
-- `datos.js`: preguntas, respuestas, pronunciación y traducciones.
-- `script.js`: navegación, tarjetas, audio y pregunta aleatoria.
-- `tests/integridad.test.js`: comprobaciones automatizadas de integridad y contenido.
+## Características
 
-## Subir desde la página web de GitHub
+- **Mis evaluaciones:** crear, editar, duplicar, eliminar, buscar y filtrar, con guardado automático.
+- **Preguntas:** varias respuestas o ninguna, temas o unidades, pronunciación y traducción opcionales, activación individual y reordenamiento. Admite exposiciones y discursos largos.
+- **Modo estudio:** audio por frase o secuencia completa, velocidad, pausa, bucle, interruptores ON/OFF y orden aleatorio.
+- **Modo examen:** respuestas ocultas, autoevaluación, temporizador opcional, resultados y repetición de las incorrectas.
+- **Memorización:** ocultamiento progresivo de palabras, pistas, tarjetas y prioridad para lo más difícil.
+- **Simulación oral:** pregunta por audio, tiempo de respuesta, grabación opcional y revisión posterior.
+- **Mi progreso:** dominio, autoevaluaciones, tiempo de estudio, pendientes, refuerzo, historial y gráficos.
+- **Intercambio:** exportación e importación en JSON e importación desde CSV o texto.
+- **Idiomas:** inglés, español, francés, portugués, alemán, italiano, chino mandarín y los que ofrezca el dispositivo.
 
-1. Abre tu repositorio en GitHub y selecciona la rama donde trabajarás, idealmente una rama nueva creada a partir de `develop` si existe.
-2. Pulsa **Add file → Upload files**.
-3. Arrastra los archivos y la carpeta `tests` desde tu computador, manteniendo esa estructura.
-4. Revisa el resumen de cambios y confirma el commit con tu identidad de GitHub.
-5. Si GitHub Pages está habilitado, entra en **Settings → Pages**, elige **Deploy from a branch** y selecciona la rama y carpeta raíz correspondientes.
+La aplicación no califica la pronunciación ni la exactitud de las respuestas: la evaluación es de quien estudia.
 
-La página puede abrirse directamente desde `index.html`; el audio utiliza la voz de inglés que ofrece el navegador y requiere un navegador compatible. La apariencia usa Inter cuando Google Fonts está disponible, con una alternativa local cuando no lo está.
+## Capturas
+
+![Modo estudio](docs/capturas/estudio.png)
+
+| Mis evaluaciones | Modo examen |
+|---|---|
+| ![Mis evaluaciones](docs/capturas/evaluaciones.png) | ![Modo examen](docs/capturas/examen.png) |
+
+| Mi progreso | Memorización en el celular |
+|---|---|
+| ![Mi progreso](docs/capturas/progreso.png) | <img src="docs/capturas/movil-memorizacion.png" alt="Memorización en el celular" width="260"> |
+
+## Tecnologías
+
+HTML, CSS y JavaScript con módulos ES, sin frameworks ni dependencias en la aplicación. Usa IndexedDB, Web Speech API, MediaRecorder e `Intl.Segmenter`. Para desarrollo: Node.js 22 o superior, `node:test` y `playwright-core`.
+
+## Arquitectura
+
+```
+index.html        estructura, navegación, pie y firma
+estilos/          base, componentes y vistas
+src/dominio/      reglas sin interfaz: modelo, progreso, sesiones, memorización, intercambio
+src/datos/        IndexedDB, repositorio, ajustes y ejemplos ficticios
+src/audio/        voces, reproductor y grabadora
+src/interfaz/     navegación, componentes, gráficos y vistas
+herramientas/     servidor local, construcción y capturas
+tests/            pruebas unitarias y de navegador
+```
+
+Se usa IndexedDB porque guarda datos estructurados y audio binario, con transacciones. Las evaluaciones, el progreso, el historial, las grabaciones y los ajustes están en tablas separadas, así que un archivo compartido nunca incluye datos personales de estudio.
+
+## Instalación y ejecución
+
+```bash
+git clone https://github.com/JstChiguin/PractPruebOral.git
+cd PractPruebOral
+npm install
+npm start
+```
+
+Abre `http://localhost:4173`. Los módulos ES necesitan un servidor: abrir `index.html` con doble clic no funciona.
+
+## Uso
+
+1. En **Mis evaluaciones**, crea una evaluación o agrega los ejemplos ficticios.
+2. En el editor, escribe las preguntas y sus respuestas, y elige el idioma de reproducción.
+3. Practica en **Modo estudio** y **Memorización**.
+4. Compruébalo con **Modo examen** o **Simulación oral**.
+5. Revisa **Mi progreso** y exporta un respaldo de vez en cuando.
+
+### Importar desde CSV o texto
+
+CSV separado por coma, punto y coma o tabulación. Solo la columna `pregunta` es obligatoria. Repetir la pregunta en varias filas agrega varias respuestas.
+
+```csv
+tema;pregunta;respuesta;pronunciacion;traduccion
+Unidad 1;¿Qué es la evaporación?;El paso de líquido a gas.;;
+```
+
+Archivo `.txt`:
+
+```
+TEMA: Unidad 1
+P: ¿Qué es la evaporación?
+R: El paso de líquido a gas.
+```
+
+Los archivos CSV y de texto se crean en español; el idioma se cambia en el editor. El tamaño máximo es 5 MB.
+
+## Seguridad y privacidad
+
+- Sin cuentas, analítica, publicidad, cookies ni peticiones a terceros.
+- CSP restrictiva (`default-src 'none'`, sin código en línea, Trusted Types) y el contenido del usuario se inserta siempre como texto.
+- Los archivos importados se validan y nunca reemplazan evaluaciones existentes.
+- El micrófono se activa solo al pulsar grabar y tras confirmarlo. Las grabaciones no salen del navegador.
+- Las voces en línea vienen desactivadas, porque envían el texto a un servicio externo.
+- «Eliminar todos los datos» borra únicamente la base `PractPruebOral-datos`.
+
+Limitaciones que conviene conocer:
+
+- Los datos no están cifrados y son visibles para quien use el mismo perfil del navegador.
+- Borrar los datos de navegación, o la limpieza automática del navegador, puede eliminarlos.
+- El respaldo incluye evaluaciones, no progreso ni grabaciones.
+- Los sitios publicados bajo un mismo origen comparten almacenamiento. Al cambiar de dominio los datos no se trasladan solos: hay que exportar e importar.
+- Las voces disponibles dependen del dispositivo.
 
 ## Pruebas
 
-Con Node.js instalado, ejecuta `npm test` o `npm run build`. No se necesitan paquetes adicionales.
+```bash
+npm test
+npm run test:navegador
+```
 
-## Privacidad
+`npm test` cubre la lógica, la seguridad estática y la protección de la firma. `npm run test:navegador` requiere Google Chrome y Microsoft Edge instalados y recorre los flujos, la seguridad, la accesibilidad y el diseño adaptable en ambos. `npm run build` ejecuta `npm test` antes de construir. `npm run capturas` regenera las imágenes de este documento.
 
-No requiere datos personales, claves ni servicios de pago. Las preguntas y respuestas de estudio son ejemplos de práctica.
+## Despliegue en Cloudflare Pages
 
-## Controles de audio
+Preparado, todavía sin publicar.
 
-- **Velocidad:** permite elegir 0.5×, 0.75×, 0.85×, 1× o 1.25×. Al modificarla se detiene la reproducción actual; inicia el audio nuevamente para aplicar la nueva velocidad.
-- **Bucle:** repite automáticamente una frase o la secuencia completa mientras esté activado. Presiona **Detener** para finalizar.
-- **Parte 1, ON/OFF:** cada interruptor incluye u omite del bucle la pregunta y las respuestas disponibles. Al activar el bucle, **Escuchar todo seguido** solo recorre los ejercicios en ON. Con el bucle desactivado, reproduce los tres ejercicios una sola vez. El botón individual **Escuchar** siempre permite oír la frase; si su ejercicio está en OFF, no se repite en bucle. Los cambios ON/OFF se aplican durante la reproducción desde la frase siguiente. La pregunta para Vicke no incluye respuesta inventada; la pregunta sobre el pasado tiene tres respuestas separadas para facilitar su práctica.
-- Si todas las preguntas están en OFF y se intenta reproducir en bucle, aparece un aviso sin bloquear la interfaz.
-- El bucle y la velocidad funcionan en ambas partes de la práctica.
+| Ajuste | Valor |
+|---|---|
+| Rama de producción | `main` |
+| Comando de construcción | `npm run build` |
+| Carpeta de salida | `dist` |
+| Variable | `NODE_VERSION=22` |
+| Web Analytics | Desactivado |
+
+Las cabeceras de seguridad están en `_headers`.
+
+## Autoría
+
+Desarrollado por **Chiguin** · [chiguin.com](https://chiguin.com) · [contacto@chiguin.com](mailto:contacto@chiguin.com) · [GitHub](https://github.com/JstChiguin)
+
+Este repositorio es público y no incluye una licencia.
