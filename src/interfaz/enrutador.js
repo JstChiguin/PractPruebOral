@@ -16,6 +16,7 @@ export function iniciarEnrutador({ rutas, contenedor, contexto, inicial = 'inici
     turno += 1;
     const propio = turno;
     delete contenedor.dataset.lista;
+    for (const dialogo of document.querySelectorAll('dialog[open]')) dialogo.close('');
     try {
       await salir();
       if (propio !== turno) return;
@@ -47,6 +48,9 @@ export function iniciarEnrutador({ rutas, contenedor, contexto, inicial = 'inici
     if (window.location.hash !== '#contenido') mostrar(true);
   });
   window.addEventListener('pagehide', salir);
+  window.addEventListener('pageshow', evento => {
+    if (evento.persisted) mostrar(false);
+  });
   mostrar(false);
   return { recargar: () => mostrar(false) };
 }

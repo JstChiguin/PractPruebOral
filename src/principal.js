@@ -73,6 +73,7 @@ async function iniciar() {
       }
     };
     temaVisible = aplicarTema(ajustes.tema);
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { temaVisible = aplicarTema(ajustes.tema); });
     enrutador = iniciarEnrutador({ rutas, contenedor, contexto });
   } catch (error) {
     console.error('No se pudo abrir el almacenamiento', error.name);

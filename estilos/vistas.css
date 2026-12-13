@@ -17,3 +17,4 @@
 .cronometro { font-variant-numeric: tabular-nums; font-size: 1.3rem; font-weight: 700; }
 .grabando { color: var(--mal); font-weight: 700; }
 audio { width: 100%; margin: 4px 0 8px; }
+@media (max-width: 760px) { .controles-audio { position: static; } }

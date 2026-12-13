@@ -39,7 +39,7 @@ export async function vistaProgreso(vista, parametro, { repositorio }) {
       .map(fila => ({ ...fila, texto: `${fila.valor} %` }));
 
     zona.replaceChildren(
-      campo('Mostrar', selector([['', 'Todas las evaluaciones'], ...todas.map(actual => [actual.id, actual.nombre])], evaluacion?.id ?? '', id => { elegida = id; pintar(); })),
+      campo('Mostrar', selector([['', 'Todas las evaluaciones'], ...todas.map(actual => [actual.id, actual.nombre])], evaluacion?.id ?? '', async id => { elegida = id; await pintar(); zona.querySelector('select')?.focus(); })),
       crear('div', { clase: 'rejilla', 'data-cifras': '' },
         cifra(String(resumen.evaluaciones), 'Evaluaciones'),
         cifra(`${resumen.practicadas} / ${resumen.preguntas}`, 'Preguntas practicadas'),

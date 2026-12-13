@@ -79,7 +79,7 @@ export async function vistaMemorizacion(vista, parametro, contexto) {
 
     zona.replaceChildren(
       crear('p', { clase: 'suave', texto: `Tarjetas por ver: ${cola.length}` }),
-      crear('article', { clase: 'tarjeta' },
+      crear('article', { clase: 'tarjeta', tabindex: '-1', 'aria-label': 'Tarjeta de estudio' },
         crear('p', { clase: 'etiqueta', texto: pregunta.tema || 'Pregunta' }),
         textoEnIdioma(pregunta.enunciado, idioma),
         zonaRespuesta),
@@ -92,6 +92,7 @@ export async function vistaMemorizacion(vista, parametro, contexto) {
         mostrarTarjeta(reencolar(resto, pregunta, valor, veces), repeticiones);
       }, { 'data-calificacion': valor }))),
       boton('Terminar', () => terminar(repeticiones)));
+    zona.querySelector('article').focus();
     return undefined;
   }
 

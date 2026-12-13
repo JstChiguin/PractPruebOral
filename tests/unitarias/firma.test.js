@@ -36,6 +36,12 @@ for (const [nombre, problema, cambio] of alteraciones) {
   });
 }
 
+test('la versión coincide en configuración, paquete, bloqueo de dependencias y README', () => {
+  const bloqueo = JSON.parse(leer('package-lock.json'));
+  assert.deepEqual([bloqueo.version, bloqueo.packages[''].version, configuracion.version], Array(3).fill(actual.versionPaquete));
+  assert.ok(leer('README.md').includes(`Versión vigente: **v${actual.versionPaquete}**`));
+});
+
 test('el pie profesional enlaza el contacto y el portafolio y es independiente de la firma', () => {
   const pie = actual.html.match(/<footer class="pie">[\s\S]*?<\/footer>/)[0];
   assert.match(pie, /href="mailto:contacto@chiguin\.com"/);

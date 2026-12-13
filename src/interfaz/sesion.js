@@ -23,7 +23,7 @@ export function iniciarSesion(contexto, evaluacion, modo) {
       cerrada = true;
       document.removeEventListener('visibilitychange', alCambiarVisibilidad);
       const segundos = cronometro.segundos();
-      if (!resultados.size) return;
+      if (!resultados.size && (modo !== 'estudio' || segundos < 30)) return;
       await contexto.repositorio.guardarSesion({
         evaluacionId: evaluacion.id,
         evaluacionNombre: evaluacion.nombre,
