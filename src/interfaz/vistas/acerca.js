@@ -1,4 +1,5 @@
 import { crear } from '../dom.js';
+import { icono } from '../icono.js';
 import { configuracion } from '../../configuracion.js';
 
 const privacidad = [
@@ -12,6 +13,7 @@ const privacidad = [
 
 export function vistaAcerca(vista) {
   vista.append(
+    icono(),
     crear('h1', { texto: 'Acerca de' }),
     crear('p', { texto: `${configuracion.nombre} ayuda a preparar evaluaciones orales y escritas de cualquier asignatura o idioma con tus propias preguntas.` }),
     crear('p', { clase: 'suave', texto: `Versión ${configuracion.version}. Autoría: Chiguin.` }),

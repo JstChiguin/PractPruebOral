@@ -1,4 +1,5 @@
 import { crear, boton } from '../dom.js';
+import { icono } from '../icono.js';
 import { pasos } from './pasos.js';
 
 const margen = 12;
@@ -87,6 +88,7 @@ export function crearRecorrido({ contexto, contenedor }) {
     recorrido.tarjeta.replaceChildren(
       crear('p', { clase: 'etiqueta', texto: `Paso ${indice + 1} de ${pasos.length}` }),
       crear('progress', { max: pasos.length, value: indice + 1, 'aria-label': 'Progreso de la guía' }),
+      paso.id === 'bienvenida' ? icono(56) : null,
       crear('h2', { id: 'guia-titulo', texto: paso.titulo }),
       crear('p', { id: 'guia-texto', 'aria-live': 'polite', texto: paso.texto }),
       crear('div', { clase: 'guia-acciones' },

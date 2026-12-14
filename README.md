@@ -1,3 +1,5 @@
+<img src="recursos/icono.svg" alt="Icono de PractPruebOral: un auricular" width="96" height="96">
+
 # PractPruebOral
 
 Aplicación web para preparar evaluaciones orales y escritas de cualquier asignatura, carrera o idioma, con tus propias preguntas y sin cuentas ni servidores.
@@ -50,6 +52,7 @@ src/dominio/      reglas sin interfaz: modelo, progreso, sesiones, memorización
 src/datos/        IndexedDB, repositorio, ajustes y ejemplos ficticios
 src/audio/        voces, reproductor y grabadora
 src/interfaz/     navegación, componentes, gráficos y vistas
+recursos/         icono propio de la aplicación
 herramientas/     servidor local, construcción y capturas
 tests/            pruebas unitarias y de navegador
 ```

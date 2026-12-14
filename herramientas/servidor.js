@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const raizProyecto = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+const tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' };
 
 export function leerCabeceras(raiz = raizProyecto) {
   const lineas = readFileSync(path.join(raiz, '_headers'), 'utf8').split(/\r?\n/).filter(linea => linea.startsWith('  '));
@@ -18,7 +18,7 @@ export function leerCabeceras(raiz = raizProyecto) {
 function resolverRuta(raiz, direccion) {
   const solicitada = decodeURIComponent(new URL(direccion, 'http://localhost').pathname).slice(1) || 'index.html';
   const normalizada = path.posix.normalize(solicitada);
-  const permitida = normalizada === 'index.html' || /^(src|estilos)\/[\w/.-]+$/.test(normalizada);
+  const permitida = normalizada === 'index.html' || /^(src|estilos|recursos)\/[\w/.-]+$/.test(normalizada);
   return permitida && !normalizada.includes('..') ? path.join(raiz, normalizada) : null;
 }
 

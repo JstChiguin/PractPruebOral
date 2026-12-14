@@ -43,7 +43,7 @@ enNavegadores('seguridad y privacidad', entorno => {
     await pagina.locator('article[data-evaluacion]').waitFor();
     for (const ruta of ['inicio', 'evaluaciones', 'estudio', 'examen', 'memorizacion', 'simulacion', 'progreso', 'configuracion']) {
       await ir(pagina, ruta);
-      assert.equal(await pagina.locator('main img, main script, main b, main i').count(), 0, ruta);
+      assert.equal(await pagina.locator('main img:not([src="recursos/icono.svg"]), main script, main b, main i').count(), 0, ruta);
     }
     await ir(pagina, 'estudio');
     assert.ok((await pagina.locator('[data-estudio]').textContent()).includes(carga));

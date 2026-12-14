@@ -26,7 +26,7 @@ test('dist contiene solo los archivos que la aplicación carga', () => {
       .map(entrada => path.relative(destino, path.join(entrada.parentPath, entrada.name)).replaceAll('\\', '/'))
       .sort();
     const html = readFileSync(path.join(raiz, 'index.html'), 'utf8');
-    const enlazados = [...html.matchAll(/(?:href|src)="((?:src|estilos)\/[^"]+)"/g)].map(([, ruta]) => ruta);
+    const enlazados = [...html.matchAll(/(?:href|src)="((?:src|estilos|recursos)\/[^"]+)"/g)].map(([, ruta]) => ruta);
     const esperados = new Set(['index.html', '_headers', ...enlazados, ...modulosAlcanzables('src/principal.js')]);
     assert.deepEqual(construidos, [...esperados].sort());
   } finally {
