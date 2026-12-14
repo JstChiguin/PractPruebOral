@@ -123,9 +123,10 @@ Limitaciones que conviene conocer:
 ```bash
 npm test
 npm run test:navegador
+npm run test:desplegado -- https://direccion-del-sitio
 ```
 
-`npm test` cubre la lógica, la seguridad estática y la protección de la firma. `npm run test:navegador` requiere Google Chrome y Microsoft Edge instalados y recorre los flujos, la seguridad, la accesibilidad y el diseño adaptable en ambos. `npm run build` ejecuta `npm test` antes de construir. `npm run capturas` regenera las imágenes de este documento.
+`npm test` cubre la lógica, la seguridad estática y la protección de la firma. `npm run test:navegador` requiere Google Chrome y Microsoft Edge instalados y recorre los flujos, la seguridad, la accesibilidad y el diseño adaptable en ambos. `test:desplegado` ejecuta las mismas pruebas contra un sitio publicado por HTTPS y agrega las de cabeceras, archivos expuestos, terceros y coincidencia con el código local; las que dependen del servidor local se omiten. `npm run build` ejecuta `npm test` antes de construir. `npm run capturas` regenera las imágenes de este documento.
 
 ## Integración continua
 
@@ -133,18 +134,18 @@ npm run test:navegador
 
 ## Despliegue en Cloudflare Pages
 
-Proyecto `practprueboral` conectado a este repositorio. Las ramas `feature/*` generan vistas previas. La producción todavía no está publicada y sus despliegues automáticos están desactivados.
+Proyecto `practprueboral` conectado a este repositorio. La rama `feature/practica-personalizable` genera vistas previas. La producción todavía no está publicada y sus despliegues automáticos están desactivados.
 
 | Ajuste | Valor |
 |---|---|
 | Rama de producción | `main` |
-| Ramas con vista previa | `feature/*` |
+| Rama con vista previa | `feature/practica-personalizable` |
 | Comando de construcción | `npm run build` |
 | Carpeta de salida | `dist` |
 | Variable | `NODE_VERSION=24` |
 | Web Analytics | Desactivado |
 
-Las cabeceras de seguridad están en `_headers`. `Cache-Control: no-transform` impide que Cloudflare reescriba el correo del pie e inyecte su script.
+Las cabeceras de seguridad están en `_headers`. `Cache-Control: no-transform` impide que Cloudflare reescriba el correo del pie e inyecte su script. Las direcciones inexistentes responden con `404.html`. El paso desde GitHub Pages está descrito en [la guía de migración](docs/migracion-cloudflare.md).
 
 ## Autoría
 

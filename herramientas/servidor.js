@@ -32,8 +32,9 @@ export function crearServidor(raiz = raizProyecto) {
       respuesta.writeHead(200, { ...cabeceras, 'Content-Type': tipos[path.extname(archivo)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
       respuesta.end(contenido);
     } catch {
-      respuesta.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      respuesta.end('No encontrado');
+      const pagina = await readFile(path.join(raiz, '404.html'));
+      respuesta.writeHead(404, { ...cabeceras, 'Content-Type': tipos['.html'], 'Cache-Control': 'no-store' });
+      respuesta.end(pagina);
     }
   });
 }

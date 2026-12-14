@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0f1923">
+  <meta name="robots" content="noindex">
+  <title>Página no encontrada · PractPruebOral</title>
+  <link rel="icon" type="image/svg+xml" href="/recursos/icono.svg">
+  <link rel="stylesheet" href="/estilos/base.css">
+  <link rel="stylesheet" href="/estilos/componentes.css">
+  <script type="module" src="/src/pagina404.js"></script>
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="/"><img src="/recursos/icono.svg" alt="" width="28" height="28">PractPruebOral</a>
+  </header>
+  <main id="contenido">
+    <h1>Página no encontrada</h1>
+    <p>La dirección que abriste no existe. Tus evaluaciones guardadas no se han visto afectadas.</p>
+    <div class="fila"><a class="boton boton-primario" href="/">Ir al inicio</a></div>
+  </main>
+  <footer class="pie">
+    <p>© <span id="anio"></span> · PractPruebOral</p>
+    <div class="pie-contacto">
+      <span>¿Necesitas una aplicación?</span>
+      <span class="separador" aria-hidden="true">·</span>
+      <a href="mailto:contacto@chiguin.com">contacto@chiguin.com</a>
+      <span class="separador" aria-hidden="true">·</span>
+      <button type="button" id="copiar-correo" class="boton-copiar" aria-label="Copiar correo electrónico">⧉</button>
+      <span class="separador" aria-hidden="true">·</span>
+      <a href="https://chiguin.com" target="_blank" rel="noopener noreferrer">Ver portafolio ↗</a>
+    </div>
+    <span id="correo-copiado" class="confirmacion" role="status"></span>
+  </footer>
+  <div id="firma-autor" class="watermark" role="note" aria-label="Autoría de la aplicación"><span class="firma-texto">by Chiguin</span><span id="version" class="firma-version"></span></div>
+</body>
+</html>

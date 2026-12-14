@@ -22,10 +22,24 @@ function prepararMenuAyuda(verGuia) {
   document.getElementById('repetir-guia').addEventListener('click', verGuia);
 }
 
-export function prepararMarco({ alternarTema, verGuia }) {
-  prepararMenuAyuda(verGuia);
+export function prepararPie() {
   document.getElementById('version').textContent = `v${configuracion.version}`;
   document.getElementById('anio').textContent = String(new Date().getFullYear());
+  const confirmacion = document.getElementById('correo-copiado');
+  document.getElementById('copiar-correo').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(configuracion.correo);
+      confirmacion.textContent = '✓ Correo copiado';
+    } catch {
+      confirmacion.textContent = 'No se pudo copiar. Selecciona el correo y cópialo manualmente.';
+    }
+    window.setTimeout(() => { confirmacion.textContent = ''; }, 3000);
+  });
+}
+
+export function prepararMarco({ alternarTema, verGuia }) {
+  prepararMenuAyuda(verGuia);
+  prepararPie();
   document.getElementById('saltar').addEventListener('click', evento => {
     evento.preventDefault();
     document.getElementById('contenido').focus();
@@ -41,16 +55,6 @@ export function prepararMarco({ alternarTema, verGuia }) {
     menu.setAttribute('aria-expanded', 'false');
   });
   document.getElementById('alternar-tema').addEventListener('click', alternarTema);
-  const confirmacion = document.getElementById('correo-copiado');
-  document.getElementById('copiar-correo').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(configuracion.correo);
-      confirmacion.textContent = '✓ Correo copiado';
-    } catch {
-      confirmacion.textContent = 'No se pudo copiar. Selecciona el correo y cópialo manualmente.';
-    }
-    window.setTimeout(() => { confirmacion.textContent = ''; }, 3000);
-  });
 }
 
 export function aplicarTema(preferencia) {

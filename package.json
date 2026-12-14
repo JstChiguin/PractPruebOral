@@ -6,6 +6,7 @@
     "start": "node herramientas/servidor.js",
     "test": "node --test \"tests/unitarias/*.test.js\"",
     "test:navegador": "node --test --test-concurrency=1 \"tests/navegador/*.test.js\"",
+    "test:desplegado": "node herramientas/probar-desplegado.js",
     "test:todo": "npm test && npm run test:navegador",
     "build": "npm test && node herramientas/construir.js",
     "capturas": "node herramientas/capturas.js"

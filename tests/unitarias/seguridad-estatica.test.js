@@ -10,7 +10,8 @@ const archivos = carpeta => readdirSync(path.join(raiz, carpeta), { recursive: t
   .filter(entrada => entrada.isFile())
   .map(entrada => path.join(entrada.parentPath, entrada.name));
 const leer = archivo => readFileSync(archivo, 'utf8');
-const fuentes = [path.join(raiz, 'index.html'), ...archivos('src'), ...archivos('estilos'), ...archivos('herramientas')];
+const paginas = ['index.html', '404.html'].map(nombre => path.join(raiz, nombre));
+const fuentes = [...paginas, ...archivos('src'), ...archivos('estilos'), ...archivos('herramientas')];
 
 test('el código propio no contiene comentarios', () => {
   for (const archivo of fuentes) assert.doesNotMatch(leer(archivo), /<!--|^\s*\/\*|^\s*\/\/|[;{}]\s+\/\/\s/m, archivo);
@@ -22,16 +23,20 @@ test('la aplicación no usa sumideros de HTML, evaluación dinámica, red ni alm
 });
 
 test('la CSP del documento y de las cabeceras coinciden y son restrictivas', () => {
-  const meta = leer(path.join(raiz, 'index.html')).match(/Content-Security-Policy" content="([^"]+)"/)[1];
+  const [meta, meta404] = paginas.map(pagina => leer(pagina).match(/Content-Security-Policy" content="([^"]+)"/)[1]);
   const cabecera = leerCabeceras()['Content-Security-Policy'];
   assert.equal(cabecera.replace("frame-ancestors 'none'; ", ''), meta);
+  assert.equal(meta404, meta);
   assert.match(meta, /default-src 'none'/);
   assert.match(meta, /connect-src 'none'/);
   assert.doesNotMatch(meta, /unsafe-|https?:|\*/);
 });
 
-test('index.html no carga recursos externos, analítica ni código en línea', () => {
-  const html = leer(path.join(raiz, 'index.html'));
+test('las páginas no cargan recursos externos, analítica ni código en línea', () => {
+  for (const pagina of paginas) comprobarPagina(leer(pagina));
+});
+
+function comprobarPagina(html) {
   assert.doesNotMatch(html, /<(script|link)[^>]+(src|href)="https?:/);
   assert.doesNotMatch(html, /\son[a-z]+=|<style|<script(?![^>]*src=)|cloudflareinsights|analytics/);
-});
+}

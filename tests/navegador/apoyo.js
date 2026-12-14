@@ -5,6 +5,18 @@ import { crearServidor } from '../../herramientas/servidor.js';
 
 export const navegadores = ['chrome', 'msedge'];
 
+function leerOrigenDesplegado() {
+  const direccion = process.env.ORIGEN_PRUEBAS;
+  if (!direccion) return null;
+  const { protocol, origin } = new URL(direccion);
+  if (protocol !== 'https:') throw new Error('ORIGEN_PRUEBAS debe ser una dirección HTTPS');
+  return origin;
+}
+
+export const origenDesplegado = leerOrigenDesplegado();
+export const soloLocal = origenDesplegado ? 'usa el servidor local' : false;
+export const soloDesplegado = origenDesplegado ? false : 'requiere un sitio desplegado';
+
 function simularVoz() {
   const hablado = [];
   let ultimo = null;
@@ -40,9 +52,12 @@ export function enNavegadores(titulo, definir) {
       const contextos = [];
 
       before(async () => {
-        servidor = crearServidor();
-        await new Promise(listo => servidor.listen(0, '127.0.0.1', listo));
-        entorno.origen = `http://localhost:${servidor.address().port}`;
+        entorno.origen = origenDesplegado;
+        if (!origenDesplegado) {
+          servidor = crearServidor();
+          await new Promise(listo => servidor.listen(0, '127.0.0.1', listo));
+          entorno.origen = `http://localhost:${servidor.address().port}`;
+        }
         navegador = await chromium.launch({ channel: canal, args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
       });
 

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { request } from 'node:http';
-import { enNavegadores, esperarVista, ir, cargarEjemplos, elegirEvaluacion, sinProblemas } from './apoyo.js';
+import { enNavegadores, esperarVista, ir, cargarEjemplos, elegirEvaluacion, sinProblemas, soloLocal } from './apoyo.js';
 
 const carga = '"><img src=x onerror="window.__atacado=1"><script>window.__atacado=1</script>';
 
@@ -103,12 +103,15 @@ enNavegadores('seguridad y privacidad', entorno => {
     assert.equal(await pagina.getByLabel('Nombre', { exact: true }).inputValue(), 'Cambio vigente');
   });
 
-  test('entrega cabeceras de seguridad, limita los archivos y rechaza ser incrustada', async () => {
+  test('entrega cabeceras de seguridad y rechaza ser incrustada', async () => {
     const pagina = await entorno.abrir();
     const respuesta = await pagina.request.get(`${entorno.origen}/`);
     assert.match(respuesta.headers()['content-security-policy'], /frame-ancestors 'none'/);
     assert.equal(respuesta.headers()['x-content-type-options'], 'nosniff');
     assert.match(respuesta.headers()['permissions-policy'], /microphone=\(self\), camera=\(\)/);
+  });
+
+  test('el servidor local limita los archivos que entrega', { skip: soloLocal }, async () => {
     for (const ruta of ['/package.json', '/.git/config', '/src/../package.json', '/src/%2e%2e/package.json', '/src/..%2f..%2fpackage.json', '/tests/navegador/apoyo.js', '/%']) {
       assert.equal(await estado(entorno.origen, ruta), 404, ruta);
     }

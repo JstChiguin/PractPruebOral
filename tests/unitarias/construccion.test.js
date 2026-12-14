@@ -25,9 +25,9 @@ test('dist contiene solo los archivos que la aplicación carga', () => {
       .filter(entrada => entrada.isFile())
       .map(entrada => path.relative(destino, path.join(entrada.parentPath, entrada.name)).replaceAll('\\', '/'))
       .sort();
-    const html = readFileSync(path.join(raiz, 'index.html'), 'utf8');
-    const enlazados = [...html.matchAll(/(?:href|src)="((?:src|estilos|recursos)\/[^"]+)"/g)].map(([, ruta]) => ruta);
-    const esperados = new Set(['index.html', '_headers', ...enlazados, ...modulosAlcanzables('src/principal.js')]);
+    const html = ['index.html', '404.html'].map(nombre => readFileSync(path.join(raiz, nombre), 'utf8')).join('\n');
+    const enlazados = [...html.matchAll(/(?:href|src)="\/?((?:src|estilos|recursos)\/[^"]+)"/g)].map(([, ruta]) => ruta);
+    const esperados = new Set(['index.html', '404.html', '_headers', ...enlazados, ...modulosAlcanzables('src/principal.js'), ...modulosAlcanzables('src/pagina404.js')]);
     assert.deepEqual(construidos, [...esperados].sort());
   } finally {
     rmSync(destino, { recursive: true, force: true });

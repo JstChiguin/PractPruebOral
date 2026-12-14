@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { crearServidor } from '../../herramientas/servidor.js';
-import { enNavegadores, esperarVista, ir, omitirGuia, sinProblemas } from './apoyo.js';
+import { enNavegadores, esperarVista, ir, omitirGuia, sinProblemas, soloLocal } from './apoyo.js';
 
 const constructor = fileURLToPath(new URL('../../herramientas/construir.js', import.meta.url));
 const ruta = 'recursos/icono.svg';
@@ -32,7 +32,7 @@ enNavegadores('icono', entorno => {
     }
   });
 
-  test('el favicon de dist se sirve como SVG y la política de seguridad lo admite', async () => {
+  test('el favicon de dist se sirve como SVG y la política de seguridad lo admite', { skip: soloLocal }, async () => {
     const destino = mkdtempSync(path.join(tmpdir(), 'practprueboral-icono-'));
     execFileSync(process.execPath, [constructor, destino]);
     const servidor = crearServidor(destino);

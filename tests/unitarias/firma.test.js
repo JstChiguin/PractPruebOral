@@ -49,6 +49,14 @@ test('la guía y la ayuda quedan siempre por debajo de la firma', () => {
   assert.ok(niveles.length > 0 && niveles.every(nivel => nivel < firma));
 });
 
+test('la página 404 conserva la firma y el pie idénticos a la página principal', () => {
+  const pagina = leer('404.html');
+  assert.deepEqual(verificarFirma({ ...actual, html: pagina }), []);
+  for (const bloque of [/<footer class="pie">[\s\S]*?<\/footer>/, /<div id="firma-autor".*<\/div>/]) {
+    assert.equal(pagina.match(bloque)?.[0], actual.html.match(bloque)[0]);
+  }
+});
+
 test('el pie profesional enlaza el contacto y el portafolio y es independiente de la firma', () => {
   const pie = actual.html.match(/<footer class="pie">[\s\S]*?<\/footer>/)[0];
   assert.match(pie, /href="mailto:contacto@chiguin\.com"/);
