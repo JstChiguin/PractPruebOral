@@ -5,6 +5,7 @@ import { crearCatalogoVoces } from './audio/voces.js';
 import { crearReproductor } from './audio/reproductor.js';
 import { avisar } from './interfaz/componentes.js';
 import { iniciarEnrutador } from './interfaz/enrutador.js';
+import { prepararDesplazamiento } from './interfaz/desplazamiento.js';
 import { prepararMarco, aplicarTema } from './interfaz/marco.js';
 import { vistaInicio } from './interfaz/vistas/inicio.js';
 import { vistaEvaluaciones } from './interfaz/vistas/evaluaciones.js';
@@ -45,6 +46,7 @@ async function iniciar() {
       await contexto?.guardarAjustes({ tema });
     }
   });
+  prepararDesplazamiento();
   if (window.top !== window.self) {
     contenedor.textContent = 'Por seguridad, abre la aplicación en su propia pestaña.';
     return;

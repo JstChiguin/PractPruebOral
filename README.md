@@ -21,6 +21,7 @@ Preparar una interrogación suele significar releer apuntes. Esta aplicación pe
 - **Mi progreso:** dominio, autoevaluaciones, tiempo de estudio, pendientes, refuerzo, historial y gráficos.
 - **Intercambio:** exportación e importación en JSON e importación desde CSV o texto.
 - **Guía y ayuda:** bienvenida y recorrido guiado en la primera visita, centro de ayuda por funcionalidad y explicaciones junto a los controles menos evidentes.
+- **Desplazamiento:** botones flotantes para ir al inicio o al final, que solo aparecen cuando hacen falta.
 - **Idiomas:** inglés, español, francés, portugués, alemán, italiano, chino mandarín y los que ofrezca el dispositivo.
 
 La aplicación no califica la pronunciación ni la exactitud de las respuestas: la evaluación es de quien estudia.
