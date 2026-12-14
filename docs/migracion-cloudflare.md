@@ -7,10 +7,11 @@
 | GitHub Pages | `https://jstchiguin.github.io/PractPruebOral/` | Versión 2.2.0, desde la rama `main` |
 | Cloudflare, vista previa | `https://feature-practica-personaliza.practprueboral.pages.dev` | Versión 3.0.0 |
 | Cloudflare, producción | `https://practprueboral.pages.dev` | Sin publicar |
+| Dominio definitivo | `https://practica.chiguin.com` | Sin configurar |
 
 GitHub Pages publica `main`. Si la 3.0.0 llega a `main` sin preparación, la versión anterior deja de estar disponible. La versión 2.2.0 no guarda datos en el navegador, así que no hay datos que traspasar.
 
-Cada paso requiere autorización antes de ejecutarse.
+El plan está aprobado, pero cada paso requiere autorización antes de ejecutarse.
 
 ## 1. Comprobar la vista previa
 
@@ -23,9 +24,9 @@ npm run test:desplegado -- https://feature-practica-personaliza.practprueboral.p
 
 `test:desplegado` exige que el código local sea el mismo que se desplegó.
 
-## 2. Decidir el dominio definitivo
+## 2. Dominio definitivo
 
-Puede ser `practprueboral.pages.dev` o un subdominio de `chiguin.com` agregado en **Custom domains** del proyecto. El subdominio modifica registros DNS y se configura después de comprobar la producción.
+Será `https://practica.chiguin.com`, agregado en **Custom domains** del proyecto. Modifica registros DNS y se configura después de comprobar la producción.
 
 ## 3. Conservar la versión anterior
 
@@ -53,7 +54,7 @@ Si algo falla, GitHub Pages sigue entregando la versión anterior. En Cloudflare
 
 ## 6. Dominio definitivo
 
-Agregar el subdominio si se decidió usarlo, esperar el certificado y repetir el paso 5 con esa dirección. Los datos guardados en `pages.dev` no aparecen en el nuevo dominio: se trasladan exportando e importando.
+Agregar `practica.chiguin.com`, esperar el certificado y repetir el paso 5 con `https://practica.chiguin.com`. Los datos guardados en `pages.dev` no aparecen en el nuevo dominio: se trasladan exportando e importando.
 
 ## 7. Cierre
 
