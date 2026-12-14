@@ -133,11 +133,12 @@ npm run test:navegador
 
 ## Despliegue en Cloudflare Pages
 
-Preparado, todavía sin publicar.
+Proyecto `practprueboral` conectado a este repositorio. Las ramas `feature/*` generan vistas previas. La producción todavía no está publicada y sus despliegues automáticos están desactivados.
 
 | Ajuste | Valor |
 |---|---|
 | Rama de producción | `main` |
+| Ramas con vista previa | `feature/*` |
 | Comando de construcción | `npm run build` |
 | Carpeta de salida | `dist` |
 | Variable | `NODE_VERSION=24` |
